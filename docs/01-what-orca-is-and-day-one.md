@@ -39,7 +39,7 @@ A first session in five steps, on macOS:
 2. Open that project's workspace and press ⌘⌥T. A new tab opens with your default agent. Ask it for something small.
 3. Press ⌘D. The pane splits to the right, so a second conversation can sit next to the first.
 4. Press ⌘W to close a tab. Then open **AI Vault** in the right sidebar, search for a word from that conversation, and bring it back with **Resume** (**Resume in New Chat** for a Chat UI conversation). Closing the tab deleted nothing.
-5. Right-click the workspace in the sidebar and choose **Sleep**. Its panels close, and its card shows the crescent moon ("Sleeping"). Open the workspace again when you want to carry on: a chat's agent starts with your next message, and a terminal agent that can resume picks its session back up.
+5. Right-click the workspace in the sidebar and choose **Sleep**. Its panels close, and its card can show the crescent moon ("Sleeping") while nothing else, such as a pull request's status, takes that spot. Open the workspace again when you want to carry on: a chat's agent starts with your next message, and a terminal agent that can resume picks its session back up.
 
 ## Verified against Orca
 
