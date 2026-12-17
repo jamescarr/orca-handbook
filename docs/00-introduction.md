@@ -2,13 +2,20 @@
 
 > Translated from "Using Orca well, this one article is all you need: how I get 10 AIs to run 100 things without chaos" in [Phil's article](https://x.com/lhfflb/status/2133174616017498620). Checked against Orca v1.4.312.
 
+![Cover card of the complete Orca field guide. Using Orca well: this one article is all you need. A red banner reads "10 AIs running 100 things without chaos". Below it: the overview distilled from 37 field notes, 100,000 characters.](img/figure-00.svg)
+
+*Figure 0, redrawn from the original.*
+
+<details>
+<summary>Text version of figure 0</summary>
+
 | The complete Orca field guide |
 | --- |
 | **Using Orca well: this one article is all you need** |
 | 10 AIs running 100 things without chaos |
 | The overview distilled from 37 field notes, 100,000 characters |
 
-*Figure 0, redrawn from the original.*
+</details>
 
 > **What this article is**: I spent two days getting to the bottom of Orca and came away with 37 field notes, 100,000 characters in all. This is those notes pressed into a single field card. It skips the scattered buttons and explains only Orca's core underlying mechanisms and how to work with it, so you can avoid the pitfalls and use it properly from the start.
 
@@ -36,6 +43,6 @@ The cover figure's text states nothing about what Orca is or does: it holds the 
 ## Changes from the source
 
 - The chapter title is the one in README.md's chapter table, which leaves out the middle of the source title ("this one article is all you need"). The full title is in the note under the heading and in Figure 0.
-- The cover figure comes after the title here; in the source it comes first. It is redrawn as a one-column table.
+- The cover figure comes after the title here; in the source it comes first. It is redrawn as an English SVG image (`docs/img/figure-00.svg`): a title card with the cover's text and its red banner, without the original's illustrations (a cluttered desk, a tower of filing cabinets, a service bell), which become simple line icons. Its text is repeated in a collapsed text version under the image, as a one-column table.
 - "The end of the article" links to [chapter 07](07-map-of-the-37-notes.md), which holds the map and the link to the author's site in this edition. The source has no link at this point.
 - The third takeaway's "leaves you alone day to day and knocks only when it matters" gets a note in parentheses that the source does not have. A bot does knock through Needs you when it needs a decision, but a new bot also has its Task complete and Couldn't finish notification switches on, so it notifies when a chat, automation or worker finishes and when an automation run or worker fails, until you turn the switch off in the bot's settings (row 7). Chapters [02](02-the-sixty-chat-dead-end.md) and [05](05-front-of-house-back-of-house.md) make the same correction.
