@@ -8,9 +8,18 @@ The rest is look-it-up detail: the four groups of essential keyboard shortcuts, 
 
 I suggest you save the **"Using Orca well: map of all 37 field notes"** image below. Day to day, run your system by this field card; when a button or icon in the interface stumps you, find its number and go straight to that note:
 
+![Using Orca well: map of all 37 field notes. Six cards, one per group, list the notes in each group by number: interface and keyboard flow, multi-bot organization, Items and what's under the hood, the two sections working together and automation, foundation, and long-term goals and mindset. A footer banner gives the address of the complete field reference.](img/figure-10.jpg)
+
+*Figure 10, translated from the original.*
+
+<details>
+<summary>Redrawn version of figure 10</summary>
+
 ![Using Orca well: map of all 37 field notes. Six cards, one per group, list the notes in each group by number: interface and keyboard flow, multi-bot organization, Items and what's under the hood, the two sections working together and automation, foundation, and long-term goals and mindset. A footer banner gives the address of the complete field reference.](img/figure-10.svg)
 
 *Figure 10, redrawn from the original.*
+
+</details>
 
 <details>
 <summary>Text version of figure 10</summary>
@@ -83,7 +92,7 @@ The number of notes, characters and diagrams, the six groups, and the author's o
 
 - Crescent-moon sleep: the source lists "crescent-moon sleep, 6 states." In Orca, sleep is one state of a whole workspace, marked with the moon ("Sleeping"). The author's note 09 sets the moon beside six sidebar status icons; Orca's docs list six status indicators, none of them the moon, and the sidebar draws more glyphs than that. The English says "crescent-moon sleep and the sidebar's status icons" and gives no count (row 3).
 - "One second" to get back to the meeting room, "about 15 ms" for a search, and the "five-layer funnel" are kept as the author's own figures and attributed to the author (rows 16, 18 and 28).
-- Figure 10 is redrawn as an English SVG image (`docs/img/figure-10.svg`) in the original's layout: six group cards and a footer banner. Its text is repeated in a collapsed text version under the image, as a table with the figure's title, subtitle and site line in the paragraph above it. Its last line, "hand execution to the AI; keep the map in your own hands," is in group 06's card and cell, where it sits in the figure.
+- Figure 10 is shown three ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-10.jpg`); the artwork is the author's, the note numbers stay as printed, and the words are shortened to fit and follow this chapter. A redrawn SVG (`docs/img/figure-10.svg`) keeps the original's layout, six group cards and a footer banner. The collapsed text version has the full wording, as a table with the figure's title, subtitle and site line in the paragraph above it. The figure's last line, "hand execution to the AI; keep the map in your own hands," is in group 06's card and cell, where it sits in the figure.
 - Figure 10 puts notes 13–16 under group 01, while the list below it puts note 15 in group 05. Both are kept as printed.
 - "(in Chinese)" is added after the link to the author's site.
 - Idioms are rendered by meaning: "pressing the core bones" becomes "pressing the core," "dictionary-level details" becomes "look-it-up detail," "find the steed by its picture" becomes "to look things up by," and getting "stuck" on a button becomes a button that "stumps you."
