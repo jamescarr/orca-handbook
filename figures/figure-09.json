@@ -1,0 +1,27 @@
+{
+"source": "https://pbs.twimg.com/media/HZqB1EHbIAAvnGM?format=jpg&name=large",
+"sha256": "4d13bc41f22c2ca4ca09b8c5bae883ace3796a71979bbaf76c3add76def40ef4",
+"width": 1536, "height": 1024,
+"lines": [
+{"zh": "认知同步 × 认知债：多 Bot 时代怎么不沦为旁观者？", "box": [84, 28, 1408, 85], "erase": [70, 26, 1436, 92], "pad": 0, "text": "Sync × cognitive debt:\nhow to avoid becoming a bystander in the multi-bot era", "align": "center", "weight": 800, "size": 38, "maxw": 1440, "maxh": 92, "dx": -20},
+{"zh": "认知同步（事中·主动防欠债）", "box": [57, 159, 672, 64], "pad": 4, "text": "Sync (during: prevent debt)", "align": "center", "weight": 800, "size": 40, "maxw": 700, "group": "head", "dx": -6},
+{"zh": "认知债（事后·被动还旧账）", "box": [832, 160, 652, 64], "pad": 4, "text": "Cognitive debt (after: repay old debt)", "align": "center", "weight": 800, "size": 40, "maxw": 700, "group": "head", "dx": -7},
+{"zh": "干大活前先花 30 秒拉齐思路", "box": [96, 249, 522, 47], "text": "30 seconds to align before a big job", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "AI 跑太快甩掉人后记账补救", "box": [864, 249, 528, 44], "text": "Logged and repaired after the AI outran you", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "说清动什么、不动什么、底线在哪", "box": [96, 316, 597, 49], "text": "Say what changes, what doesn’t, the bottom line", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "生成 10 分钟大白话图文笔记", "box": [864, 314, 537, 44], "text": "A 10-minute plain-language note with diagrams", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "当场听懂再放行，不留事后作业", "box": [96, 381, 562, 47], "text": "Understand on the spot; no homework later", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "必须复述或实操才算真正清账", "box": [864, 381, 553, 45], "text": "Paid off only once you retell it or do it", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "适用：多 Bot 并行、批量清理、改架构", "box": [96, 447, 637, 49], "text": "For: parallel bots, bulk cleanup, architecture", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "适用：深水区陌生盲点的兜底补课", "box": [864, 447, 608, 47], "text": "For: the backstop for deep-water blind spots", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "事前：验收标准定标尺", "box": [110, 597, 386, 42], "text": "Before: acceptance criteria\nset the yardstick", "weight": 700, "size": 27, "maxw": 395, "maxh": 70, "group": "step", "dy": 2},
+{"zh": "事中：30秒认知同步", "box": [627, 579, 341, 51], "erase": [620, 576, 356, 92], "pad": 0, "text": "During: 30-second sync", "align": "center", "weight": 700, "size": 27, "maxw": 356, "group": "step", "dy": -2},
+{"zh": "（核心防线）", "box": [669, 624, 207, 40], "noerase": true, "text": "(core line of defense)", "align": "center", "weight": 700, "size": 27, "maxw": 356, "group": "step", "dx": 25, "dy": -7},
+{"zh": "事后：认知债拆解兜底", "box": [1108, 595, 390, 44], "erase": [1104, 591, 396, 52], "pad": 0, "blend": true, "text": "After: breaking down the\ncognitive debt as a backstop", "weight": 700, "size": 27, "maxw": 396, "maxh": 70, "group": "step"},
+{"zh": "3种必须叫停", "box": [49, 733, 261, 49], "erase": [44, 730, 272, 108], "pad": 0, "text": "The 3 moments you", "align": "center", "weight": 800, "size": 28, "maxw": 264, "group": "red", "dy": 6},
+{"zh": "做同步的时刻", "box": [53, 787, 259, 45], "noerase": true, "text": "must stop and sync", "align": "center", "weight": 800, "size": 28, "maxw": 264, "group": "red", "dx": -3, "dy": -8},
+{"zh": "批量清理或改架构", "box": [377, 761, 332, 51], "erase": [390, 759, 321, 48], "pad": 0, "text": "A bulk cleanup or an\narchitecture change", "align": "center", "weight": 700, "size": 25, "maxw": 300, "maxh": 66, "group": "pill", "dy": -3},
+{"zh": "跨 Bot 流程大改", "box": [774, 758, 283, 44], "text": "A big change to a\nflow across bots", "align": "center", "weight": 700, "size": 25, "maxw": 290, "maxh": 66, "group": "pill", "dx": -4, "dy": 3},
+{"zh": "连续只回「好」超 2 轮", "box": [1131, 760, 363, 44], "erase": [1130, 758, 372, 48], "pad": 0, "text": "Only “OK” for more\nthan 2 rounds in a row", "align": "center", "weight": 700, "size": 25, "maxw": 350, "maxh": 66, "group": "pill", "dx": -4, "dy": 1},
+{"zh": "执行 100% 交给 AI，但地图永远同步在自己脑子里", "box": [71, 909, 1406, 81], "erase": [60, 900, 1430, 92], "pad": 0, "text": "Hand 100% of the execution to the AI,\nbut keep the map in sync inside your own head, always.", "align": "center", "weight": 800, "size": 36, "maxw": 1440, "maxh": 96, "dx": -4, "dy": -4}
+]}
