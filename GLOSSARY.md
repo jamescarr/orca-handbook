@@ -18,13 +18,14 @@ Where the author's Chinese differs from the Chinese in Orca's own UI, the Notes 
 | 分屏 | split | orca | `docs/site/content/docs/model/tabs-panes-splits.mdx:2-3` | Verb "split", noun "split pane". |
 | 聊天 | chat | orca | `src/renderer/src/i18n/locales/en.json:33482` | Also the author's English label "Chat" in figure 3. |
 | 主聊天 | Home Chat | orca | `src/renderer/src/i18n/locales/en.json:33485` `docs/site/content/docs/bots/index.mdx:31` | Capitalized: it is a UI label. |
-| 副聊天 | side chat | orca | `src/renderer/src/i18n/locales/en.json:33463` `src/renderer/src/i18n/locales/en.json:33484` | Orca's Chinese UI says 支线聊天. Any chat under a bot other than its Home Chat. |
+| 副聊天 | side chat | orca | `src/renderer/src/i18n/locales/en.json:33463` `src/renderer/src/i18n/locales/en.json:33484` | Orca's Chinese UI says 支线聊天. Any chat under a bot other than its Home Chat. Not the same as a fork (分叉聊天), even though a `/side` fork also shows a "Side chat" pill. |
+| 主副聊 | Home Chat and side chats | orca | `src/renderer/src/i18n/locales/en.json:33485` `src/renderer/src/i18n/locales/en.json:33484` | The author's short form in chapter 07. |
 | 分叉聊天 | fork | orca | `src/renderer/src/i18n/locales/en.json:24280` `src/renderer/src/i18n/locales/en.json:24544` `docs/site/content/docs/agents/native-chat.mdx:56` | Verb "fork a chat", noun "a fork". |
 | 工单 | Item | orca | `src/renderer/src/i18n/locales/en.json:33819` `src/renderer/src/i18n/locales/en.json:33580` | Orca's Chinese UI says 事项. Capitalized in this guide, as in the chapter titles; Orca's docs write "item". The author also writes the English "Item". |
 | 工单状态 | status | orca | `src/shared/bots/bot-items.ts:8-15` | An Item has one of six statuses: Planned, In progress, Waiting, Needs you, Done, Canceled. |
 | Needs you | Needs you | orca | `src/renderer/src/i18n/locales/en.json:33806` | The author writes it in English. Orca's Chinese UI says 需要你. The Item waits on its owner. |
 | Waiting | Waiting | orca | `src/renderer/src/i18n/locales/en.json:33809` `src/shared/bots/bot-items.ts:7` | The author writes it in English. Orca's Chinese UI says 等待中. The Item waits on something outside the bot and its owner. |
-| 挂起 | Waiting | orca | `src/renderer/src/i18n/locales/en.json:33809` | The author's word for putting an Item in Waiting. |
+| 挂起 | put on Waiting | author | `src/renderer/src/i18n/locales/en.json:33809` | The author's word for moving an Item to Waiting. |
 | 已计划 | Planned | orca | `src/renderer/src/i18n/locales/en.json:33807` | Not named in the article. |
 | 进行中 | In progress | orca | `src/renderer/src/i18n/locales/en.json:33808` | Not named in the article. |
 | 已完成 | Done | orca | `src/renderer/src/i18n/locales/en.json:33805` | Not named in the article. |
@@ -48,7 +49,7 @@ Where the author's Chinese differs from the Chinese in Orca's own UI, the Notes 
 | Bot 自动化 | bot automation | orca | `src/cli/skills/guides/orca-cli/references/automations.md:34` | An automation that names a bot. |
 | 项目区自动化 | project automation | author | `src/renderer/src/i18n/locales/en.json:30235` `src/cli/skills/guides/orca-cli/references/automations.md:3` | Orca has no label for it: an automation's target is a bot or a project ("Bot or project"). This guide calls the project kind a project automation. |
 | 定时任务 | scheduled automation | orca | `docs/site/content/docs/cli/automations.mdx:2` `src/renderer/src/i18n/locales/en.json:33559` | 定时 alone = schedule. |
-| 一次性闹钟 | Once | orca | `src/renderer/src/i18n/locales/en.json:30213` | A one-time reminder; the schedule option reads "Once". |
+| 一次性闹钟 | Once | orca | `src/renderer/src/i18n/locales/en.json:30213` | Only for the schedule option that runs one time; write "a one-time reminder (Once)". |
 | 事件触发 | event | orca | `src/renderer/src/i18n/locales/en.json:30257` `src/renderer/src/i18n/locales/en.json:30245` | "Runs on events"; as a modifier, "event-triggered". |
 | Webhook | webhook | orca | `src/renderer/src/i18n/locales/en.json:31782` | Capitalized only as a card title. |
 | Copy URL | Copy URL | orca | `src/renderer/src/i18n/locales/en.json:31778` | Orca's Chinese UI says 复制 URL. |
@@ -59,13 +60,16 @@ Where the author's Chinese differs from the Chinese in Orca's own UI, the Notes 
 | Skill | skill | orca | `src/renderer/src/i18n/locales/en.json:2294` | Orca's Chinese UI says 技能. "Skills" as a UI label. |
 | Hooks | hooks | orca | `docs/site/content/docs/agents/hooks-memory.mdx:2` | |
 | Agent | agent | orca | `src/renderer/src/i18n/locales/en.json:2075` | The author's English label in chapter 07. |
-| 引擎 | agent | orca | `docs/site/content/docs/bots/index.mdx:18` | The author's word for Claude Code, Codex and the other agents Orca runs. |
+| 引擎 | agent | orca | `docs/site/content/docs/bots/index.mdx:18` | The author's word for Claude Code, Codex and the other agents Orca runs. In chapter 07's "6 引擎" (six status engines) it means engine, not agent. |
 | 编排 | orchestration | orca | `docs/site/content/docs/cli/orchestration.mdx:2` | |
 | SOUL.md | SOUL.md | orca | `src/main/bots/bot-home.ts:188` | A file name; never translated. |
 | MEMORY.md | MEMORY.md | orca | `src/main/bots/bot-home.ts:191` `docs/site/content/docs/bots/index.mdx:132` | A file name; never translated. |
 | AGENTS.md | AGENTS.md | orca | `src/main/bots/bot-home.ts:143` `docs/site/content/docs/agents/hooks-memory.mdx:20` | A file name; never translated. |
-| 月牙 | crescent moon | author | `src/renderer/src/components/sidebar/workspace-card/surface/WorktreeCardStatusSlot.tsx:197` | The moon icon Orca shows on a sleeping workspace, labeled "Sleeping". |
+| 月牙 | crescent moon | author | `src/renderer/src/components/sidebar/workspace-card/surface/WorktreeCardStatusSlot.tsx:197` | The moon icon Orca shows on a sleeping workspace. Orca has no name for the icon; its label is "Sleeping" (休眠中). |
+| 小月牙 | little crescent moon | author | | Same icon as 月牙. |
 | 多 AI 工作台 | multi-AI workbench | author | | |
+| AI 员工 | AI employee | author | | A bot. 员工 alone = employee. |
+| 接线员 | switchboard operator | author | | |
 | 事业部 | division | author | | |
 | 事业部经理 | division manager | author | | A bot. |
 | 经理 | manager | author | | Short for division manager. |
@@ -89,12 +93,15 @@ Where the author's Chinese differs from the Chinese in Orca's own UI, the Notes 
 | 巡逻保安 | security guard on patrol | author | | |
 | 死穴 | fatal flaw | author | | |
 | 批示箱 | sign-off tray | author | | |
-| 闹钟 | alarm clock | author | | |
+| 闹钟 | alarm clock | author | | The author's image for a scheduled automation (定时任务). |
+| 电铃 | doorbell | author | | The author's image for an event-triggered automation or webhook, paired with 闹钟. Same English as 门铃. |
+| 防沉底 | keep from sinking | author | | Keeping a waiting matter from sinking out of sight in a chat. |
 | 病历本 | medical chart | author | | A clean record of an Item, kept across chats. |
 | 假结案 | false close | author | | |
 | 硬件锁 | hard lock | author | | Also 硬锁. |
 | 尾巴 | loose ends | author | | Workers, pull requests and automations still tied to an Item. |
-| 卷宗 | case file | author | | |
+| 卷宗 | case file | author | | Also 案件卷宗袋 (case file). |
+| 案件卷宗袋 | case file | author | | |
 | 门牌号 | address | author | | The chat an Item came from (`chat_id`). |
 | 封面表 | cover table | author | | The `items` table. |
 | 流水账 | running log | author | | The `item_events` table. |
