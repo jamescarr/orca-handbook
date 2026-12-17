@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -121,6 +122,36 @@ def resolve_references(lines, problems):
     return len(refs)
 
 
+def svg_problems(path):
+    """Why a figure SVG is unusable on GitHub or still carries Chinese, or an empty list."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        root = ET.fromstring(text)
+    except (OSError, UnicodeDecodeError, ET.ParseError) as err:
+        return [f"not a readable SVG ({err})"]
+    problems = []
+    if root.tag != "{http://www.w3.org/2000/svg}svg":
+        problems.append("root element is not <svg> in the SVG namespace")
+    box = re.fullmatch(r"0 0 (\d+) (\d+)", root.get("viewBox", ""))
+    if not box:
+        problems.append('viewBox must be integers "0 0 W H" separated by single spaces')
+    elif (root.get("width"), root.get("height")) != box.groups():
+        problems.append("width and height must equal the viewBox width and height")
+    for n, line in enumerate(text.split("\n"), 1):
+        if CHINESE.search(line):
+            problems.append(f"Chinese text at line {n}")
+            break
+    for el in root.iter():
+        tag = el.tag.rsplit("}", 1)[-1]
+        if tag in ("script", "foreignObject", "image"):
+            problems.append(f"<{tag}> is not allowed")
+        for key, value in el.attrib.items():
+            if key.rsplit("}", 1)[-1] == "href" and not value.startswith("#"):
+                problems.append("external href is not allowed")
+    return sorted(set(problems))
+
+
 def check_chapter(name):
     """Returns (problems, claims, refs) for docs/<name>.md."""
     path = os.path.join(DOCS, name + ".md")
@@ -193,6 +224,9 @@ def check_chapter(name):
             target_path = target.split("#", 1)[0]
             full = os.path.normpath(os.path.join(DOCS, target_path))
             if os.path.exists(full):
+                if full.endswith(".svg") and os.path.isfile(full):
+                    for why in svg_problems(full):
+                        problems.append(f"figure {target_path}: {why}")
                 continue
             sibling = os.path.dirname(full) == os.path.normpath(DOCS) and full.endswith(".md")
             if sibling and os.path.isfile(os.path.join(SOURCE, os.path.basename(full))):

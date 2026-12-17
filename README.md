@@ -9,7 +9,7 @@ This is an unofficial translation. The original text and figures belong to their
 - Every statement about how Orca behaves was checked against [Orca's source](https://github.com/stablyai/orca) at the tag in [`ORCA_VERSION`](ORCA_VERSION). Where the code disagrees with the article, the English follows the code.
 - Each chapter ends with "Verified against Orca" (each claim, the verdict, and the file and line that settles it) and "Changes from the source" (every place the English departs from the Chinese).
 - Orca's interface terms are the ones its English UI uses. See [GLOSSARY.md](GLOSSARY.md).
-- The original infographics are redrawn as English tables and diagrams.
+- The original infographics are redrawn in English as SVG images, each with its text repeated underneath. The original illustrations are not reproduced.
 - Some chapters add a short "Try it" example.
 
 ## Chapters
