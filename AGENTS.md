@@ -6,18 +6,47 @@ English edition of one Chinese article about Orca (the multi-agent workbench, ht
 
 - `source/zh/NN-slug.md`: the Chinese original, one file per section. Never edit these.
 - `docs/NN-slug.md`: the English chapter for the source file of the same name.
+- `docs/img/figure-NN.svg`: the chapter figures redrawn in English (NN = the figure number, two digits).
 - `GLOSSARY.md`: the English for every Orca term and recurring coinage. Use it; never pick a second rendering.
 - `ORCA_VERSION`: the Orca tag every chapter is verified against.
 - `scripts/orca-src.sh`: prints the path of a read-only checkout of Orca at that tag (clones it on first use into `~/.cache/orca-handbook`).
 - `scripts/check.py`: the check CI runs.
+- `scripts/render-figure.sh`: renders a figure SVG to a PNG with headless Chrome so you can look at it.
 
 ## Writing a chapter
 
 1. Read the source file, `GLOSSARY.md`, and README.md's chapter table. The chapter's H1 is its title in that table.
 2. Translate the whole section into plain, direct American English. Keep the author's first person, the order of ideas, the headings, the lists and the bold lead-ins. Translate meaning, not word order; when an idiom has no English equivalent, say the plain thing it means. Add nothing the source does not say, outside the three sections named in "Chapter format".
-3. Figures: the source file gives each figure's URL and a transcription of its text. Render each figure in English as a Markdown table (cards, grids, comparisons) or a mermaid diagram (flows, sequences), with the caption `*Figure N, redrawn from the original.*` on the line below. Commit no image files. Skip a figure whose text only repeats the body, and say so under "Changes from the source".
+3. Figures: the source file gives each figure's URL and a transcription of its text. Redraw each figure in English as an SVG (see "Drawing a figure"), then show it like this, with the figure's text as a collapsed text version under it:
+
+   ````markdown
+   ![<alt text: what the figure shows, in a sentence or two>](img/figure-NN.svg)
+
+   *Figure N, redrawn from the original.*
+
+   <details>
+   <summary>Text version of figure N</summary>
+
+   <the figure's title and its text, as a Markdown table or list>
+
+   </details>
+   ````
+
+   Commit no raster images (PNG, JPG). Skip a figure whose text only repeats the body, and say so under "Changes from the source".
 4. Verify as described below, then correct the English wherever Orca's code disagrees with the source.
 5. End the chapter with `## Verified against Orca` and `## Changes from the source`, in that order.
+
+## Drawing a figure
+
+Start from `docs/img/figure-01.svg`: copy its palette, type, card structure and footer banner.
+
+- Content: the figure as this chapter now says it, not as the original printed it. Where Orca's code disagrees with something in the figure, the SVG says what the code says, and the text version and "Changes from the source" agree with it.
+- Canvas: `viewBox="0 0 1200 H"` on the root element, with H chosen to match the original's proportions, and `width`/`height` equal to the viewBox. Paint a full-size background rectangle (`#faf7f0`) first, so the figure reads on GitHub's dark theme too.
+- Type: the font stack of `figure-01.svg` on the root element, no font files. 16 px is the smallest text. Break lines by hand with `<tspan x=… dy=…>` and leave about 10% of each line's width free, since fonts differ between machines.
+- Illustrations (mascots, scenes) are not reproduced. Use simple line icons, number badges or plain shapes drawn in SVG. Never embed a raster, and use no `<image>`, `<foreignObject>`, `<script>` or external `href`.
+- Accessibility: `role="img"` on the root, with a `<title>` and a `<desc>` that say what the figure says.
+- Look at it: run `scripts/render-figure.sh docs/img/figure-NN.svg` and read the PNG it prints. Nothing may be clipped, overlap or leave the canvas, and every line must read at 1200 px wide. Fix and render again until it is clean.
+- `python3 scripts/check.py NN` rejects an SVG that is not well-formed, has no `viewBox`, contains Chinese or uses a forbidden element. It cannot see layout; the render is how you check that.
 
 ## Verifying against Orca
 

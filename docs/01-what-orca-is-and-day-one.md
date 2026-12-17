@@ -15,6 +15,13 @@ The first time you open it after installing, don't rush to study the advanced sw
 3. **For several chats on one project, spread them across the tab bar**: many people who come from other tools are used to stacking dozens of conversations down the left sidebar, and within a few days they can no longer dig through them. The Orca habit is to **open tabs across the tab bar (⌘⌥T)** or **split the pane (⌘D)**, so the left sidebar always stays clean.
 4. **Close a tab and the record is not lost; a chat you leave idle stops using memory on its own, and a sleeping workspace wears a "little crescent moon"**: when there are too many tabs, just press ⌘W to close one. That only puts the case file away in a drawer: the chat history and the files on disk are all still there, and search finds the chat again at any time (the author reports that it takes a second). ⌘⇧T reopens a closed terminal, editor or browser tab, but not a chat. A chat you leave alone gives its memory back without being asked: after 30 idle minutes by default, Orca ends the chat's agent and keeps the chat. An agent running in a terminal does the same only if you turn on the experimental **Agent sleep** setting. The "crescent moon (Sleeping)" icon marks a whole workspace that is asleep, which is what you get when you choose **Sleep** from its right-click menu. To wake a chat, send it a message and its agent starts again; the author reports that it wakes at once.
 
+![Orca from zero: a 3-minute cheat sheet. Four cards: how to read the two parts of the left sidebar, Home Chat versus side chat, several chats and closing a tab, and idle chats and the crescent moon.](img/figure-01.svg)
+
+*Figure 1, redrawn from the original.*
+
+<details>
+<summary>Text version of figure 1</summary>
+
 **Orca from zero: a 3-minute cheat sheet.** It is not a new large language model; it is a "multi-AI workbench" installed on your computer.
 
 | Card | What it says |
@@ -25,7 +32,7 @@ The first time you open it after installing, don't rush to study the advanced sw
 | 4. Crescent-moon sleep, and waking at any time | A chat left idle has its agent stopped automatically, and a workspace that is asleep shows the "crescent moon". Memory is freed so the computer doesn't bog down, and files and chats are all kept. When you need it, one message wakes it and it carries on. |
 | Getting started in one sentence | Connect your agents and register a folder. Start by chatting in the Projects section below; once you know your way around, hand the work to a bot above. |
 
-*Figure 1, redrawn from the original.*
+</details>
 
 That is all there is to the basics.
 
@@ -76,5 +83,5 @@ A first session in five steps, on macOS:
 - The two speeds the source gives, finding a closed chat "in a second" and waking "at once", are attributed to the author, because nothing in the code settles them (row 16).
 - The bold lead-in of point 4 and card 4 of figure 1 are reworded to match the three corrections above.
 - The source says "close the window" for ⌘W. The English says "tab", because ⌘W is Orca's "Close active tab".
-- Figure 1 is redrawn as a table, with its title and subtitle on the line above the table.
+- Figure 1 is redrawn as an English SVG image (`docs/img/figure-01.svg`), without the original's illustrations. Its text is repeated in a collapsed text version under the image, as a table with its title and subtitle on the line above it.
 - The "Try it" section is an addition; it is not in the source.

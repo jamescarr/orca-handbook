@@ -6,4 +6,4 @@ sinks:
     labels: [handbook]
     land: auto
     slots: 3
-    filed_per_day: 20
+    filed_per_day: 40
