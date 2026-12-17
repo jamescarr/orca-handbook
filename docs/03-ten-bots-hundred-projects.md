@@ -14,9 +14,18 @@ To fit a hundred-plus projects into no more than 10 bots without chaos, first ge
 - **Item = a written commitment pinned to the whiteboard**. The bot opens Items on its own and tracks progress on them. Only when it needs you to decide does an orange Needs you card light up, with option buttons.
 - **Worker = a hired hand, hired per job**. The manager doesn't sit in the file pile doing the heavy lifting itself. It sends a worker into the project to dig through material, write code and edit documents; when the job is done, the worker hands in its work and leaves. In a Git project the worker gets its own worktree: a separate checkout that Orca creates in its workspace directory (`~/orca/workspaces` by default), outside your project folder. A plain folder project has no worktrees, so there the worker works in the folder itself.
 
+![Seeing through Orca's 5 most confusing core concepts. Five cards: Bot, the division manager; Repo, the project filing cabinet; Chat, the dedicated meeting room; Item, the written commitment; Worker, the hired hand. Below them, three answers: where the Items list is, whether registering a project moves files, and whether a side chat is a new person.](img/figure-03.jpg)
+
+*Figure 3, translated from the original.*
+
+<details>
+<summary>Redrawn version of figure 3</summary>
+
 ![Seeing through Orca's 5 most confusing core concepts. Five cards: Bot, the division manager; Repo, the project filing cabinet; Chat, the dedicated meeting room; Item, the written commitment; Worker, the hired hand. Below them, three answers: where the Items list is, whether registering a project moves files, and whether a side chat is a new person.](img/figure-03.svg)
 
 *Figure 3, redrawn from the original.*
+
+</details>
 
 <details>
 <summary>Text version of figure 3</summary>
@@ -55,9 +64,18 @@ Curing "unmoored" doesn't take ten more tutorials. Put down **three pieces of ba
 2. **Put a hard project roster at the top**: at the very top of each general bot's MEMORY.md, keep a three-column table: project name | path on disk | current stage. Whenever you feel shaky, go into the Home Chat and drop in one line, "Show me the roster of projects you're holding", and in a second you've taken stock of every project.
 3. **Run two real projects for three days straight**: as you watch it report from the roster, send workers who deliver real files, and raise Needs you for you to click a button, the floating feeling goes away on its own.
 
+![Orca's field rule against feeling unmoored: heavy and light in layers × 3 pieces of ballast. Two cards compare heavy projects, which get one dedicated bot each, with light, scattered projects, which go to a division bot as backstop. Below them, three steps: sort heavy from light, put up a hard roster, and stop and run it for 3 days.](img/figure-04.jpg)
+
+*Figure 4, translated from the original.*
+
+<details>
+<summary>Redrawn version of figure 4</summary>
+
 ![Orca's field rule against feeling unmoored: heavy and light in layers × 3 pieces of ballast. Two cards compare heavy projects, which get one dedicated bot each, with light, scattered projects, which go to a division bot as backstop. Below them, three steps: sort heavy from light, put up a hard roster, and stop and run it for 3 days.](img/figure-04.svg)
 
 *Figure 4, redrawn from the original.*
+
+</details>
 
 <details>
 <summary>Text version of figure 4</summary>
@@ -156,6 +174,6 @@ The limits of 6 to 8 bots and never more than 10, the four yardsticks, the three
 - Workers: the source says the worker, with its own worktree, goes into the project folder. A worker's worktree is a separate checkout that Orca creates in its workspace directory (`~/orca/workspaces` by default), outside the project folder, and a plain folder project has no worktrees, so the worker works in the folder itself. The English says so.
 - `⌘[`: figure 3 says `⌘[` brings up the Items board instantly. Orca has no shortcut for a bot's Items list (its Home tab in the right sidebar). On macOS, `⌘[` is "Back to Items" from an open Item to that list; elsewhere it moves to the previous terminal pane or goes back in the browser. Figure 3 now says the Home tab lists the Items and `⌘[` goes back to that list.
 - Splitting a project out "in one minute, with zero rework" is stated as the author's experience, both in the text and in figure 4, because nothing in Orca's code settles how long it takes.
-- Figure 3 is redrawn as an English SVG image (`docs/img/figure-03.svg`). The original's mascot illustrations are not reproduced; each card has a simple line icon instead. Its text is repeated in a collapsed text version under the image, as two tables with the title and subtitle on the line above them. Its question "does binding move files?" reads "does registering a project move files?", because Orca's "Bound project" is a different thing from adding a folder.
-- Figure 4 is redrawn as an English SVG image (`docs/img/figure-04.svg`). The original's mascot illustrations are not reproduced; simple line icons stand in. The roster drawn in step 2 is a plain grid, without the name and column headings written on it, because the step text gives them. Its text is repeated in a collapsed text version under the image, as two tables with the title, subtitle, step heading and closing line around them. Its "bind the repo's secrets as needed" reads "grant the bot the project's secrets as needed", Orca's own wording.
+- Figure 3 is shown three ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-03.jpg`). The artwork is the author's and is left as drawn, including the red dot on card 4's clipboard; the card's text says Needs you is orange. The words are shortened to fit, so the "what it really is" and "remember" tags read "It is" and "Note". They follow this chapter, including its corrections: the Items list is on the bot's Home tab, `⌘[` is "Back to Items", and Needs you is orange. A redrawn SVG (`docs/img/figure-03.svg`) says the same without the original's mascot illustrations; each card has a simple line icon instead. The collapsed text version has the full wording, as two tables with the title and subtitle on the line above them. In all three, the figure's question "does binding move files?" reads "does registering a project move files?", because Orca's "Bound project" is a different thing from adding a folder.
+- Figure 4 is shown three ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-04.jpg`). The artwork is the author's. The words are shortened to fit: the title drops "Orca's field rule" and the step labels are shorter. They follow this chapter, including the one-minute split stated as the author's experience. A redrawn SVG (`docs/img/figure-04.svg`) says the same without the original's mascot illustrations; simple line icons stand in, and the roster drawn in step 2 is a plain grid, without the name and column headings the original writes on it, because the step text gives them. The collapsed text version has the full wording, as two tables with the title, subtitle, step heading and closing line around them. In all three, the figure's "bind the repo's secrets as needed" reads "grant the bot the project's secrets as needed", Orca's own wording.
 - "Try it" is new; the source has no example.
