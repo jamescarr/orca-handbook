@@ -1,0 +1,24 @@
+{
+"source": "https://pbs.twimg.com/media/HZqA6M4bQAA9g8f?format=jpg&name=large",
+"sha256": "4a072d7e95991d9e3fcfaeeada4647761da6cef88d547f2c26499e3c4d694f02",
+"width": 1536, "height": 1024,
+"lines": [
+{"zh": "工单 （Item） 存在的真正意义速查卡", "box": [116, 26, 1299, 91], "text": "What Items are really for: a cheat sheet", "align": "center", "weight": 800, "size": 66, "maxw": 1440},
+{"zh": "对话就能干完活，为什么多 Bot 时代还需要工单？", "box": [227, 130, 1110, 60], "text": "If chat already gets the work done, why do you still need Items once you run many bots?", "align": "center", "weight": 600, "size": 36, "maxw": 1440, "maxh": 50},
+{"zh": "1. 老板10 秒批示箱（Needs you）", "box": [42, 229, 703, 58], "text": "1. 10-second sign-off tray (Needs you)", "weight": 700, "size": 40, "maxw": 700, "group": "head"},
+{"zh": "2. 防沉底自动闹钟 （Waiting）", "box": [812, 229, 674, 58], "text": "2. Anti-sinking alarm clock (Waiting)", "weight": 700, "size": 40, "maxw": 690, "group": "head"},
+{"zh": "纯聊天：翻20个窗找谁在问我", "box": [52, 304, 690, 66], "text": "Chat only: dig through 20 windows to find who is asking you", "size": 27, "maxw": 690, "maxh": 66, "group": "body", "erase": [40, 310, 712, 122], "pad": 4},
+{"zh": "有工单：要拍板的事单独置顶配按钮", "box": [52, 378, 690, 66], "text": "With Items: decisions get their own place at the top, with buttons", "size": 27, "maxw": 690, "maxh": 66, "group": "body", "noerase": true},
+{"zh": "纯聊天：等审核等回复聊着就忘了", "box": [818, 304, 690, 66], "text": "Chat only: waiting on a review or a reply, you forget it mid-conversation", "size": 27, "maxw": 690, "maxh": 66, "group": "body", "erase": [806, 310, 704, 122], "pad": 4},
+{"zh": "有工单：挂起绑事件3天自动催醒", "box": [818, 378, 690, 66], "text": "With Items: on Waiting with nothing set to wake it, one check-back after 3 days", "size": 27, "maxw": 690, "maxh": 66, "group": "body", "noerase": true},
+{"zh": "3.跨窗干净病历本（状态总账）", "box": [44, 492, 692, 63], "text": "3. Clean cross-chat chart (status ledger)", "weight": 700, "size": 40, "maxw": 700, "group": "head"},
+{"zh": "4.防假结案硬件锁（防漏扫尾）", "box": [810, 493, 687, 60], "text": "4. False-close hard lock (no loose ends)", "weight": 700, "size": 40, "maxw": 690, "group": "head"},
+{"zh": "纯聊天：80% 是报错和试错流水账", "box": [52, 574, 690, 66], "text": "Chat only: 80% is a running log of errors and trial and error", "size": 27, "maxw": 690, "maxh": 66, "group": "body", "erase": [40, 580, 712, 128], "pad": 4},
+{"zh": "有工单：只钉完成标准、工人与证据", "box": [52, 646, 690, 66], "text": "With Items: pins only the done criteria, the workers and the evidence", "size": 27, "maxw": 690, "maxh": 66, "group": "body", "noerase": true},
+{"zh": "纯聊天：AI 嘴说搞定其实 PR没合", "box": [818, 574, 690, 66], "text": "Chat only: the AI says it’s done, but the pull request isn’t merged", "size": 27, "maxw": 690, "maxh": 66, "group": "body", "erase": [806, 580, 704, 128], "pad": 4},
+{"zh": "有工单：还有活工人/PR 直接拒关单", "box": [818, 646, 690, 66], "text": "With Items: with a live worker or an open pull request, the bot’s close is refused", "size": 27, "maxw": 690, "maxh": 66, "group": "body", "noerase": true},
+{"zh": "× 压根不用建工单（直接聊完最爽）", "box": [104, 771, 645, 56], "text": "No Item needed (just finish it in chat)", "weight": 700, "size": 36, "maxw": 645, "group": "panel"},
+{"zh": "必须建工单（管8个员工的仪表盘）", "box": [857, 767, 655, 70], "text": "An Item is a must (dashboard for 8 employees)", "weight": 700, "size": 36, "maxw": 650, "maxh": 60, "group": "panel"},
+{"zh": "人坐桌前• 10分钟当场问完干完• 查资料/写笔记/改两行", "box": [40, 864, 700, 114], "text": "At your desk, done within 10 minutes:\nlook something up, write a note,\nchange two lines", "align": "center", "weight": 700, "size": 32, "maxw": 690, "maxh": 114, "group": "panelbody", "pad": 4},
+{"zh": "跨天推进 •等外部回复/审核• 甩给 Bot后台异步跑", "box": [811, 864, 680, 114], "text": "Runs across days, waits on outside\nreplies or reviews, or is handed\nto a bot to run in the background", "align": "center", "weight": 700, "size": 32, "maxw": 680, "maxh": 114, "group": "panelbody", "pad": 4}
+]}

@@ -15,9 +15,18 @@ But as soon as you have 8 to 10 bots pushing dozens of multi-day jobs forward in
 3. **No clean medical chart that carries across chats.** 80% of a long conversation is error logs and trial-and-error noise. An Item pins down only the title, the done criteria (Orca's **Done means** field), the linked workers and the final evidence of delivery, so when you come back weeks later you pick up the thread in ten seconds.
 4. **No hard lock against an AI's false close.** AIs are especially prone to saying "all done" while, in the background, a worker hasn't been pulled, a pull request hasn't been merged, or a scheduled check is still running. Items have a hard lock built in at the bottom layer: **as long as the loose ends tied to an Item aren't cleared, Orca refuses when the bot tries to close it.** The bot can override the lock only with `--force` and a stated reason. You can still close the Item yourself, and if work is still linked, Orca then tells the bot.
 
+![What Items are really for: a cheat sheet. Four cards compare chat only with Items: the 10-second sign-off tray (Needs you), the alarm clock against sinking (Waiting), the clean medical chart (the status ledger) and the hard lock against false closes. Two panels below say when no Item is needed and when an Item is a must.](img/figure-05.jpg)
+
+*Figure 5, translated from the original.*
+
+<details>
+<summary>Redrawn version of figure 5</summary>
+
 ![What Items are really for: a cheat sheet. Four cards compare chat only with Items: the 10-second sign-off tray (Needs you), the alarm clock against sinking (Waiting), the clean medical chart (the status ledger) and the hard lock against false closes. Two panels below say when no Item is needed and when an Item is a must.](img/figure-05.svg)
 
 *Figure 5, redrawn from the original.*
+
+</details>
 
 <details>
 <summary>Text version of figure 5</summary>
@@ -62,9 +71,18 @@ Behind it runs a smooth six-step post-office chain: your comment lands in the ru
 
 As long as that chat is still open, you never reopen its window, yet the same fully equipped brain picks up where it left off.
 
+![Under the hood of an Orca Item: a cheat sheet. Four cards: an Item is three tables in a local SQLite database, schedules and webhooks are tethered add-ons, a comment wakes the original chat through the internal post office, and the one who answers is the original AI. A closing line gives the hard rule.](img/figure-06.jpg)
+
+*Figure 6, translated from the original.*
+
+<details>
+<summary>Redrawn version of figure 6</summary>
+
 ![Under the hood of an Orca Item: a cheat sheet. Four cards: an Item is three tables in a local SQLite database, schedules and webhooks are tethered add-ons, a comment wakes the original chat through the internal post office, and the one who answers is the original AI. A closing line gives the hard rule.](img/figure-06.svg)
 
 *Figure 6, redrawn from the original.*
+
+</details>
 
 <details>
 <summary>Text version of figure 6</summary>
@@ -152,7 +170,7 @@ The `status` column holds Orca's internal names: `planned`, `working` (In progre
 ## Changes from the source
 
 - The hard lock: the source says Orca flatly refuses to close an Item while loose ends remain. In Orca the lock is on the bot: its close is refused while a live worker, an open or draft pull request, or an active automation wait is linked, and it can override only with `--force` and a reason. You, the owner, can close an Item anyway, and Orca then wakes the bot about the work still linked. The English says so, and figure 5's fourth card names only the bot's close.
-- The 3-day wake-up: the source says a Waiting Item is woken after 3 days "by default." The English says Orca checks back once, 3 days after the Item went to Waiting, since the check-back happens once per Waiting episode and the 3 days is not a setting. Figure 5's second card said an Item "bound to an event" is woken after 3 days; the check-back applies to the opposite case, an Item with nothing set to wake it, and the redrawn card says that.
+- The 3-day wake-up: the source says a Waiting Item is woken after 3 days "by default." The English says Orca checks back once, 3 days after the Item went to Waiting, since the check-back happens once per Waiting episode and the 3 days is not a setting. Figure 5's second card said an Item "bound to an event" is woken after 3 days; the check-back applies to the opposite case, an Item with nothing set to wake it, and the card says that in both English images.
 - The comment chain: the source says that even if you closed the chat with ⌘W three days ago, Orca quietly revives it in the background. Orca does not revive a chat a person closed; the Item's mail goes to the bot's Home Chat instead. The English says so, limits "full context" to the case where the original chat answers, and limits "you never reopen the window, yet the same brain picks up" to a chat that is still open. Figure 6's third card is corrected the same way.
 - The last step: the source says the bot writes back and "lights the Needs you red dot again," as if every time. The English says it does so if it needs you again, since moving an Item to Needs you is the bot's choice. Orca draws the Needs you dot in orange, not red.
 - Figure 6's second card said an Item is a dead file that never wakes on its own. The English adds the exception, Orca's one-time check-back on a Waiting Item.
@@ -160,5 +178,5 @@ The `status` column holds Orca's internal names: `planned`, `working` (In progre
 - The source calls the way back to the chat "the Chat button at the top of the card." In Orca it is the **Chat** link in the Item's details, just under its header; the English calls it the Chat link near the top of the Item.
 - Added: the done criteria are Orca's **Done means** field; the `item_events` stamp is the one thing in a row that changes later, from owed to sent; and `item_links` also ties an Item to pull requests, which the source's list leaves out.
 - "Within 1 second" (for the mail and for the Chat link) and "99% of the time" are kept as the author's figures and attributed to the author; the code sends the mail as soon as the comment is saved but sets no time, and the author's 99% is an estimate. Likewise the skills and rule checks of the answering chat are kept as the author's report.
-- Figures 5 and 6 are redrawn as English SVG images (`docs/img/figure-05.svg`, `docs/img/figure-06.svg`) that follow the originals' layout: four cards, then figure 5's two "no Item needed / an Item is a must" panels or figure 6's closing line. Each figure's text is repeated in a collapsed text version under the image, as a table with the figure's title and subtitle on the line above it; figure 5's two panels are a second table there. In the images each card's title runs over two lines, and figure 6's cards split their text into two points.
+- Figures 5 and 6 are each shown three ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-05.jpg`, `docs/img/figure-06.jpg`); the artwork is the author's, and the words are shortened to fit and follow this chapter, including its corrections. A redrawn SVG (`docs/img/figure-05.svg`, `docs/img/figure-06.svg`) follows the originals' layout: four cards, then figure 5's two "no Item needed / an Item is a must" panels or figure 6's closing line; in it each card's title runs over two lines, and figure 6's cards split their text into two points. The collapsed text version has the full wording, as a table with the figure's title and subtitle on the line above it; figure 5's two panels are a second table there.
 - Idioms are rendered by meaning: "passing notes through glass" for a conversation in comments that doesn't get through, "the same brain" for the same agent, and "going through the security gate" in figure 6's closing line becomes "passes the security checks."
