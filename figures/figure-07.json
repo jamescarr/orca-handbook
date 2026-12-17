@@ -1,0 +1,21 @@
+{
+"source": "https://pbs.twimg.com/media/HZqBRqUasAAJhDi?format=jpg&name=large",
+"sha256": "5eac9aaa3fb34ad6f6430a7851e1730bf246b845ccea963cf30145e45b901813",
+"width": 1672, "height": 941,
+"lines": [
+{"zh": "什么时候在项目区聊？什么时候交Bots区管？", "box": [102, 14, 1501, 96], "text": "When to chat in Projects, and when to hand it to Bots?", "align": "center", "weight": 800, "size": 64, "maxw": 1600, "maxh": 90},
+{"zh": "Orca 两阶段最佳实践：按提醒机制决定你在哪儿聊", "box": [340, 116, 959, 43], "text": "Orca’s two-stage best practice: let the notification mechanism decide where you chat", "align": "center", "weight": 600, "size": 34, "maxw": 1500, "maxh": 46},
+{"zh": "阶段一：0到1 探索孵化 → 项目区", "box": [58, 218, 729, 55], "text": "Stage 1: 0 to 1, exploring → Projects", "align": "center", "weight": 800, "size": 44, "maxw": 740, "group": "head", "blend": true},
+{"zh": "阶段二：1到N 成熟抽身 → Bots区", "box": [887, 220, 721, 51], "text": "Stage 2: 1 to N, stepping back → Bots", "align": "center", "weight": 800, "size": 44, "maxw": 740, "group": "head", "blend": true},
+{"zh": "活动栏提醒：每回必提醒（说句你好也亮）", "box": [174, 329, 605, 36], "text": "Activity: every reply notifies, even to a “hello”", "size": 28, "maxw": 640, "maxh": 76, "group": "row"},
+{"zh": "活动栏提醒：聊天静默，只靠工单敲门", "box": [996, 327, 571, 48], "text": "Activity: chats are silent; Needs you Items knock", "size": 28, "maxw": 640, "maxh": 76, "group": "row"},
+{"zh": "适合场景：想法模糊、需要亲自一条条聊拿指导", "box": [172, 434, 634, 41], "text": "Fits: a fuzzy idea you need to talk through one exchange at a time", "size": 28, "maxw": 640, "maxh": 76, "group": "row"},
+{"zh": "适合场景：路径跑通想抽身、跨天托管与自动跑", "box": [996, 434, 629, 43], "text": "Fits: the path works and you want to step back; hand-offs across days, automations", "size": 28, "maxw": 640, "maxh": 76, "group": "row"},
+{"zh": "操作方式：新建项目文件夹，进工作区直接深聊", "box": [172, 540, 631, 48], "text": "How: create a project folder, go into the workspace and talk in depth", "size": 28, "maxw": 640, "maxh": 76, "group": "row"},
+{"zh": "操作方式：交棒专职Bot，挂长寿命工单和Loop", "box": [993, 543, 641, 44], "text": "How: hand it to a dedicated bot; attach a long-lived Item and a loop", "size": 28, "maxw": 640, "maxh": 76, "group": "row"},
+{"zh": "① 项目区建文件夹慢慢聊", "box": [138, 708, 325, 41], "text": "Create a folder in Projects and talk it through", "weight": 700, "size": 28, "maxw": 350, "maxh": 64, "group": "step"},
+{"zh": "② 聊熟抽身右键「交给bot...」", "box": [658, 708, 384, 39], "text": "Once mature, right-click “Hand to bot…”", "weight": 700, "size": 28, "maxw": 390, "maxh": 64, "group": "step"},
+{"zh": "③", "box": [1159, 708, 41, 38], "keep": true},
+{"zh": "Bot静默托管，工单敲门拍板", "box": [1205, 708, 400, 41], "text": "The bot runs it silently; Items knock, you decide", "weight": 700, "size": 28, "maxw": 405, "maxh": 64, "group": "step"},
+{"zh": "探索期进项目区勤提醒·成熟期交Bots区静默跑、只靠工单敲门", "box": [97, 839, 1487, 70], "erase": [40, 836, 1592, 76], "pad": 0, "text": "Exploring: go to Projects for frequent notifications.\nMature: hand it to Bots to run silently, where Needs you Items knock.", "align": "center", "weight": 700, "size": 34, "maxw": 1560, "maxh": 80}
+]}

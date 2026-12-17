@@ -1,0 +1,21 @@
+{
+"source": "https://pbs.twimg.com/media/HZqBE7kbkAAElgi?format=jpg&name=large",
+"sha256": "88e76844774ca4f15cc466bbd7c5a7704d873114bd0f9dd29a7bdac6e47e0e12",
+"width": 1536, "height": 1024,
+"lines": [
+{"zh": "Orca 工单 （Item）底层解剖速查卡", "box": [127, 24, 1288, 89], "text": "Under the hood of an Orca Item: a cheat sheet", "align": "center", "weight": 800, "size": 66, "maxw": 1440},
+{"zh": "硬盘真身×评论唤醒× 同 AI续聊满配装备", "box": [261, 133, 1009, 60], "text": "What it is on disk × how a comment wakes it × the same fully equipped AI picking up", "align": "center", "weight": 700, "size": 36, "maxw": 1440, "maxh": 50},
+{"zh": "1.工单真身：本地数据库3张表", "box": [58, 256, 680, 56], "text": "1. An Item: 3 tables in a local database", "weight": 700, "size": 40, "maxw": 690, "group": "head"},
+{"zh": "2.定时与 Webhook：拴绳外挂", "box": [818, 256, 680, 58], "text": "2. Schedules & webhooks: tethered add-ons", "weight": 700, "size": 40, "maxw": 660, "group": "head"},
+{"zh": "不是文档或聊天，是本地 SQLite 库", "box": [62, 340, 680, 66], "text": "Not a document or a chat, but a local SQLite database", "size": 27, "maxw": 680, "maxh": 66, "group": "body", "erase": [42, 344, 700, 138], "pad": 4},
+{"zh": "封面表+流水账（含JSON）＋外挂绳", "box": [62, 418, 680, 66], "text": "Cover table + running log (with JSON) + tether", "size": 27, "maxw": 680, "maxh": 66, "group": "body", "noerase": true},
+{"zh": "工单本身是死档案，自己不会醒", "box": [821, 340, 680, 66], "text": "A static file that never wakes itself, apart from Orca’s one-time Waiting check-back", "size": 27, "maxw": 680, "maxh": 66, "group": "body", "erase": [806, 344, 700, 138], "pad": 4},
+{"zh": "闹钟与 Webhook靠外挂绳绑定唤醒", "box": [821, 418, 680, 66], "text": "Alarm clocks and webhooks wake it via the tether", "size": 27, "maxw": 680, "maxh": 66, "group": "body", "noerase": true},
+{"zh": "3.评论怎么叫醒：邮局飞信", "box": [58, 555, 680, 55], "text": "3. How a comment wakes it: express mail", "weight": 700, "size": 40, "maxw": 690, "group": "head"},
+{"zh": "4. 谁回你：99%就是原来的 AI", "box": [818, 555, 680, 53], "text": "4. Who answers you: 99%, the original AI", "weight": 700, "size": 40, "maxw": 690, "group": "head"},
+{"zh": "留言入流水账贴邮票 -内部邮局投信", "box": [62, 642, 680, 66], "text": "A comment enters the running log with a stamp → the internal post office sends it", "size": 27, "maxw": 680, "maxh": 66, "group": "body", "erase": [42, 646, 700, 140], "pad": 4},
+{"zh": "直接续聊老家会话：上下文全记得", "box": [821, 642, 680, 66], "text": "Picks up the original chat directly: it remembers the whole context", "size": 27, "maxw": 680, "maxh": 66, "group": "body", "erase": [806, 646, 700, 140], "pad": 4},
+{"zh": "按门牌号叫醒原窗，早关窗也能续起", "box": [62, 722, 680, 66], "text": "To the original chat by its address; if you closed that chat, to the Home Chat", "size": 27, "maxw": 680, "maxh": 66, "group": "body", "noerase": true},
+{"zh": "满配人设记忆+ Skills + 全部 Hooks", "box": [821, 722, 680, 66], "text": "Fully equipped: role, memory + skills + all hooks", "size": 27, "maxw": 680, "maxh": 66, "group": "body", "noerase": true},
+{"zh": "铁律口诀：聊天是会议室录音，工单是白板卷宗，邮局传信叫醒同一个 AI 过安检门回写！", "box": [60, 872, 1416, 96], "text": "Hard rule: chat is the meeting-room recording, the Item is the whiteboard case file, and the post office’s message wakes the same AI, which passes the security checks and writes back.", "align": "center", "weight": 700, "size": 30, "maxw": 1420, "maxh": 98, "erase": [44, 876, 1448, 88], "pad": 3}
+]}

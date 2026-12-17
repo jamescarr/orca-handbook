@@ -1,0 +1,27 @@
+{
+"source": "https://pbs.twimg.com/media/HZqBdi3bQAASrDl?format=jpg&name=large",
+"sha256": "091f46fe0cb9617e189bee8bedf29cc3c81528323975ad7328f6efa4e38505c7",
+"width": 1536, "height": 1024,
+"lines": [
+{"zh": "Orca 后台自动化与原生 Webhook 速查卡", "box": [89, 35, 1355, 87], "text": "Cheat sheet: Orca’s background automations and native webhooks", "align": "center", "weight": 800, "size": 60, "maxw": 1440, "maxh": 90},
+{"zh": "前场亲手深聊 × 后场 Bot 自动干活 · 全靠 Orca 原生能力跑通", "box": [194, 142, 1149, 44], "text": "Deep chats by hand in the front, bots working on their own in the back, all on Orca’s native features", "align": "center", "weight": 600, "size": 32, "maxw": 1440, "maxh": 46},
+{"zh": "项目区自动化（仅1%机械保洁）", "box": [58, 272, 660, 51], "text": "Project automation (the 1%: housekeeping)", "align": "center", "weight": 700, "size": 40, "maxw": 690, "group": "head", "blend": true},
+{"zh": "Bot 自动化（99% 业务首选）", "box": [832, 272, 620, 54], "text": "Bot automation (first choice for the 99%)", "align": "center", "weight": 700, "size": 40, "maxw": 720, "group": "head", "blend": true},
+{"zh": "• 不能绑工单：跑完散在对话里无人管", "box": [92, 372, 603, 42], "text": "Can’t attach to an Item: results scatter", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "• 直接拴工单：平时静默，异动才推 Needs you", "box": [833, 372, 666, 46], "text": "Attaches to an Item: quiet, Needs you on change", "size": 30, "maxw": 665, "group": "b"},
+{"zh": "• 每跑必响铃：天天敲活动栏打断思考", "box": [92, 441, 603, 42], "text": "Rings on every run: knocks on Activity daily", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "• 续接上下文：定向续跑专属副聊越跑越准", "box": [833, 441, 648, 44], "text": "Carries context: one side chat, sharper each run", "size": 30, "maxw": 665, "group": "b"},
+{"zh": "• 无长期记忆：适合纯代码仓跑单测", "box": [92, 510, 568, 42], "text": "No long-term memory: fits code-repo tests", "size": 30, "maxw": 640, "group": "b"},
+{"zh": "• 支持固定定时、一次性闹钟与事件触发", "box": [833, 510, 633, 47], "text": "Fixed schedules, Once reminders, event triggers", "size": 30, "maxw": 665, "group": "b"},
+{"zh": "Orca 原生 Webhook 4 道工程护栏（接外部回调不怕炸窗）", "box": [102, 628, 1341, 58], "text": "The 4 engineering guardrails of Orca’s native webhooks (no flood of windows)", "align": "center", "weight": 800, "size": 42, "maxw": 1440, "maxh": 62, "blend": true},
+{"zh": "① 条件过滤", "box": [163, 746, 162, 45], "text": "Match filter", "weight": 700, "size": 32, "maxw": 212, "group": "g"},
+{"zh": "② 按需摘字段", "box": [513, 744, 196, 47], "text": "Pick fields", "weight": 700, "size": 32, "maxw": 225, "group": "g", "dy": 2},
+{"zh": "③ 同对象折叠", "box": [883, 747, 195, 43], "text": "Fold repeats", "weight": 700, "size": 32, "maxw": 225, "group": "g"},
+{"zh": "④", "box": [1216, 751, 51, 42], "keep": true},
+{"zh": "密钥隔离", "box": [1276, 747, 160, 40], "text": "Key isolation", "weight": 700, "size": 32, "maxw": 212, "group": "g", "dy": 4},
+{"zh": "不命中不唤醒AI", "box": [84, 807, 261, 38], "text": "No match, no AI wake-up", "align": "center", "weight": 500, "size": 28, "maxw": 330, "group": "gd"},
+{"zh": "省上下文防爆长", "box": [447, 807, 269, 40], "text": "Saves context, no bloat", "align": "center", "weight": 500, "size": 28, "maxw": 330, "group": "gd"},
+{"zh": "连发合并防炸窗", "box": [817, 807, 263, 40], "text": "Repeat calls are merged", "align": "center", "weight": 500, "size": 28, "maxw": 330, "group": "gd"},
+{"zh": "命令行不打印链接", "box": [1172, 807, 299, 38], "text": "CLI doesn’t print the link", "align": "center", "weight": 500, "size": 28, "maxw": 340, "group": "gd"},
+{"zh": "黄金法则：共享同一份硬盘文件夹，后场 Bot 静默采矿落盘，前场你随时进项目区亲手推演", "box": [49, 943, 1442, 51], "erase": [40, 931, 1456, 66], "pad": 0, "text": "Golden rule: share one folder on disk. The bot in the back mines silently and saves to disk;\nin the front you go into Projects any time and work it through by hand.", "align": "center", "weight": 700, "size": 30, "maxw": 1440, "maxh": 72}
+]}

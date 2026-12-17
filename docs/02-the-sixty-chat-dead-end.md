@@ -16,9 +16,18 @@ When I switched to Orca, I took that real pain point and worked with it for **tw
 
 Today my main machine runs **10 dedicated bots** full time. Together they have produced **85 live Items and more than 900 task handoffs**, and dozens of background schedules and event-triggered automations run quietly. When I open my computer each morning, I no longer dig through dozens of chat windows. I glance at the two or three Items waiting on me under Needs you. Activity, the bell at the top left, lists the Needs you Items of all my bots in one inbox, where I can open one to read and answer it; each bot's row in the Bots section at the top of the left sidebar flags its own, and hovering it lists them; the bot's Home tab in the right sidebar lists them first. I decide on them in ten minutes, and the rest of the day is mine for long stretches of thinking.
 
+![The real value of wrestling with tools: the paradigm shift from T3 Code to Orca. Two cards compare the T3 Code stage with the Orca stage, three numbered lessons follow, and a closing line says paradigms keep compounding.](img/figure-02.jpg)
+
+*Figure 2, translated from the original.*
+
+<details>
+<summary>Redrawn version of figure 2</summary>
+
 ![The real value of wrestling with tools: the paradigm shift from T3 Code to Orca. Two cards compare the T3 Code stage with the Orca stage, three numbered lessons follow, and a closing line says paradigms keep compounding.](img/figure-02.svg)
 
 *Figure 2, redrawn from the original.*
+
+</details>
 
 <details>
 <summary>Text version of figure 2</summary>
@@ -66,5 +75,5 @@ Now to the substance. Getting Orca to really work for you comes down to these **
 
 - The source says the author glances at "the two or three Needs you cards that pop up in the upper-left corner." The top left is where Activity is: its button, a bell, sits on the app rail (the icon bar on the left edge of the window), right under Workspaces, and its inbox lists the Needs you Items of all bots in one list; selecting one opens it in a popover to read and answer. Nothing pops up there on its own, though: the bell shows a dot, and you open the inbox yourself. Activity needs the App rail and Activity Center settings (Settings → Experimental), which are on for new profiles and stay off for saved profiles that never chose. A bot's Items in Needs you show in two more places: the bot's row in the Bots section (the top of the left sidebar, unless you move Projects first) shows how many things need you, unless one of the bot's chats is itself asking, in which case the row shows that chat's status; hovering the row opens a card that lists them, the closest thing to the source's "pop up." The bot's Home tab in the right sidebar lists the Needs you group first. When a bot moves an Item to Needs you, Orca also sends a banner and a phone push, under the bot's Needs permission switch. The English names those three places instead of "pop up in the upper-left corner."
 - Figure 2's "normally silent and self-governing, knocking only through Needs you" is softened to "when a bot needs a decision, it knocks through Needs you." Needs you is how a bot asks you to decide, but it is not the only way a bot reaches you: every bot has three notification switches, Needs permission, Task complete and Couldn't finish, all on for a new bot, and a run that couldn't finish sends its own banner and phone push.
-- Figure 2 is redrawn as an English SVG image (`docs/img/figure-02.svg`), without the original's illustrations. Its text is repeated in a collapsed text version under the image: its title and subtitle, then two tables (the two stages side by side, then the three lessons), then its closing line.
+- Figure 2 is shown three ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-02.jpg`); the artwork is the author's, and the words are shortened to fit and follow this chapter, including its corrections. A redrawn SVG (`docs/img/figure-02.svg`) says the same without the original's illustrations. The collapsed text version has the full wording: its title and subtitle, then two tables (the two stages side by side, then the three lessons), then its closing line.
 - Idioms are rendered by meaning: slapping your thigh in recognition becomes "it clicks," "serving up the dry goods" becomes "now to the substance," and the article's "hard bones" are the "hard parts."
