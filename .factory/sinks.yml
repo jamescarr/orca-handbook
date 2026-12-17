@@ -1,0 +1,9 @@
+# Sinks the factory works in this repository (see the sink-authoring skill).
+sinks:
+  # The English edition: a glossary, then one item per section of the article.
+  handbook:
+    kind: github
+    labels: [handbook]
+    land: auto
+    slots: 3
+    filed_per_day: 20
