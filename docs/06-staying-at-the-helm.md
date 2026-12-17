@@ -77,10 +77,10 @@ The 30-second sync, its three red lights and three questions, the 90% and 10% sp
 ## Changes from the source
 
 - The chapter title is the one in README.md's chapter table; the note under it gives the source heading.
-- AI Vault: the source names the feature and says it sits in the right sidebar. The English adds where to find it, because Orca's English UI never shows the words "AI Vault" on the tab: the right-sidebar tab reads "Agents" and the panel's header "Agent Session History".
+- AI Vault: the source names the feature and says it sits in the right sidebar. The English adds where to find it, because the right-sidebar tab reads "Agents" and the panel's header "Agent Session History"; "AI Vault" shows only as the panel's loading label.
 - Full-text index: the source says Orca keeps a local full-text index and searches the text of conversations at once. In Orca the full-text index is off until you turn on "Search inside sessions" (Settings, Agent Session Search); until then the panel's search matches each session's details and message previews. The English says so.
 - 15 ms: nothing in Orca's code or docs gives a search time, so "about 15 milliseconds" is stated as what the author reports.
-- Dragging: the source says to drag a result to the tab bar. In Orca you drag the session's title ("Drag to resume in a new tab") onto a pane of the workspace: dropped in the middle of a pane it opens in a new tab there, dropped near an edge it opens in a new split, and a drop on the tab bar itself only shows "Drop onto a terminal pane to resume this session." The English says "onto a pane of your workspace".
+- Dragging: the source says to drag a result to the tab bar. In Orca you drag the session's title ("Drag to resume in a new tab") onto a pane of the workspace: dropped in the middle of a pane it opens in a new tab there, dropped near an edge it opens in a new split. The tab bar is not a drop target, and a drop that lands on no pane shows "Drop onto a terminal pane to resume this session." The English says "onto a pane of your workspace".
 - Figure 9 is redrawn as three tables: the comparison of sync and cognitive debt, the three stages, and the three moments to stop. Its closing line follows the tables.
 - Idioms are rendered by meaning: "abandon the pit and never pay" becomes "abandon them and never pay at all," "not a single IOU owed" becomes "not a cent of debt," and "deep-water zone" is kept as "deep water."
 - "Try it" is new; the source has no example. It turns the section's three questions into a prompt.
