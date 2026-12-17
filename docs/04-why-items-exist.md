@@ -15,6 +15,13 @@ But as soon as you have 8 to 10 bots pushing dozens of multi-day jobs forward in
 3. **No clean medical chart that carries across chats.** 80% of a long conversation is error logs and trial-and-error noise. An Item pins down only the title, the done criteria (Orca's **Done means** field), the linked workers and the final evidence of delivery, so when you come back weeks later you pick up the thread in ten seconds.
 4. **No hard lock against an AI's false close.** AIs are especially prone to saying "all done" while, in the background, a worker hasn't been pulled, a pull request hasn't been merged, or a scheduled check is still running. Items have a hard lock built in at the bottom layer: **as long as the loose ends tied to an Item aren't cleared, Orca refuses when the bot tries to close it.** The bot can override the lock only with `--force` and a stated reason. You can still close the Item yourself, and if work is still linked, Orca then tells the bot.
 
+![What Items are really for: a cheat sheet. Four cards compare chat only with Items: the 10-second sign-off tray (Needs you), the alarm clock against sinking (Waiting), the clean medical chart (the status ledger) and the hard lock against false closes. Two panels below say when no Item is needed and when an Item is a must.](img/figure-05.svg)
+
+*Figure 5, redrawn from the original.*
+
+<details>
+<summary>Text version of figure 5</summary>
+
 **What Items are really for: a cheat sheet.** If chat already gets the work done, why do you still need Items once you run many bots?
 
 | # | What an Item gives you | Chat only | With Items |
@@ -29,7 +36,7 @@ But as soon as you have 8 to 10 bots pushing dozens of multi-day jobs forward in
 | ✗ No Item needed (just finish it in chat) | You're at your desk and can ask and finish within 10 minutes: looking something up, writing a note, changing two lines |
 | ✓ An Item is a must (the dashboard for managing 8 employees) | The work runs across days, waits on outside replies or reviews, or is handed to a bot to run in the background |
 
-*Figure 5, redrawn from the original.*
+</details>
 
 And Orca does something extremely clever: **it deliberately has no button for filling in a form to create an Item by hand.**
 
@@ -55,6 +62,13 @@ Behind it runs a smooth six-step post-office chain: your comment lands in the ru
 
 As long as that chat is still open, you never reopen its window, yet the same fully equipped brain picks up where it left off.
 
+![Under the hood of an Orca Item: a cheat sheet. Four cards: an Item is three tables in a local SQLite database, schedules and webhooks are tethered add-ons, a comment wakes the original chat through the internal post office, and the one who answers is the original AI. A closing line gives the hard rule.](img/figure-06.svg)
+
+*Figure 6, redrawn from the original.*
+
+<details>
+<summary>Text version of figure 6</summary>
+
 **Under the hood of an Orca Item: a cheat sheet.** What it is on disk, how a comment wakes it, and the same fully equipped AI picking up.
 
 | # | Card | What it says |
@@ -66,7 +80,7 @@ As long as that chat is still open, you never reopen its window, yet the same fu
 
 Hard rule: chat is the meeting-room recording, the Item is the whiteboard case file, and the post office carries the message that wakes the same AI, which passes the security checks and writes back.
 
-*Figure 6, redrawn from the original.*
+</details>
 
 ## Try it
 
@@ -146,5 +160,5 @@ The `status` column holds Orca's internal names: `planned`, `working` (In progre
 - The source calls the way back to the chat "the Chat button at the top of the card." In Orca it is the **Chat** link in the Item's details, just under its header; the English calls it the Chat link near the top of the Item.
 - Added: the done criteria are Orca's **Done means** field; the `item_events` stamp is the one thing in a row that changes later, from owed to sent; and `item_links` also ties an Item to pull requests, which the source's list leaves out.
 - "Within 1 second" (for the mail and for the Chat link) and "99% of the time" are kept as the author's figures and attributed to the author; the code sends the mail as soon as the comment is saved but sets no time, and the author's 99% is an estimate. Likewise the skills and rule checks of the answering chat are kept as the author's report.
-- Figures 5 and 6 are redrawn as tables. Figure 5's two-column "no Item needed / Item required" footer is a second table.
+- Figures 5 and 6 are redrawn as English SVG images (`docs/img/figure-05.svg`, `docs/img/figure-06.svg`) that follow the originals' layout: four cards, then figure 5's two "no Item needed / an Item is a must" panels or figure 6's closing line. Each figure's text is repeated in a collapsed text version under the image, as a table with the figure's title and subtitle on the line above it; figure 5's two panels are a second table there. In the images each card's title runs over two lines, and figure 6's cards split their text into two points.
 - Idioms are rendered by meaning: "passing notes through glass" for a conversation in comments that doesn't get through, "the same brain" for the same agent, and "going through the security gate" in figure 6's closing line becomes "passes the security checks."
