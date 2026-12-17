@@ -53,8 +53,8 @@ Where the author's Chinese differs from the Chinese in Orca's own UI, the Notes 
 | 事件触发 | event | orca | `src/renderer/src/i18n/locales/en.json:30257` `src/renderer/src/i18n/locales/en.json:30245` | "Runs on events"; as a modifier, "event-triggered". |
 | Webhook | webhook | orca | `src/renderer/src/i18n/locales/en.json:31782` | Capitalized only as a card title. |
 | Copy URL | Copy URL | orca | `src/renderer/src/i18n/locales/en.json:31778` | Orca's Chinese UI says 复制 URL. |
-| 历史会话整合 | AI Vault | orca | `src/renderer/src/i18n/locales/en.json:17712` | The author's Chinese name for AI Vault. The panel's header reads "Agent Session History". |
-| AI Vault | AI Vault | orca | `src/renderer/src/i18n/locales/en.json:17712` `src/renderer/src/i18n/locales/en.json:18068` | The right-sidebar tab; its panel's header reads "Agent Session History". |
+| 历史会话整合 | AI Vault | orca | `src/renderer/src/i18n/locales/en.json:17712` | The author's Chinese name for AI Vault. Not a label on screen: the right-sidebar tab reads "Agents" and the panel's header "Agent Session History". |
+| AI Vault | AI Vault | orca | `src/renderer/src/i18n/locales/en.json:17712` `src/renderer/src/components/right-sidebar/RightSidebarPanelLoadingState.tsx:19-20` `src/renderer/src/i18n/locales/en.json:17704` `src/renderer/src/i18n/locales/en.json:18068` | Orca's name for the feature; on screen it shows only as the panel's loading label. The right-sidebar tab reads "Agents" and the panel's header "Agent Session History"; point readers to those labels. |
 | 续聊 | resume | orca | `docs/site/content/docs/agents/session-history.mdx:8` | Also 续接, 续跑 and 复活: resume a past conversation. |
 | Bound project | Bound project | orca | `src/renderer/src/i18n/locales/en.json:33604` | The author writes it in English. Orca's Chinese UI says 绑定项目. |
 | Skill | skill | orca | `src/renderer/src/i18n/locales/en.json:2294` | Orca's Chinese UI says 技能. "Skills" as a UI label. |
