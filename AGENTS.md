@@ -6,23 +6,35 @@ English edition of one Chinese article about Orca (the multi-agent workbench, ht
 
 - `source/zh/NN-slug.md`: the Chinese original, one file per section. Never edit these.
 - `docs/NN-slug.md`: the English chapter for the source file of the same name.
-- `docs/img/figure-NN.svg`: the chapter figures redrawn in English (NN = the figure number, two digits).
+- `docs/img/figure-NN.jpg`: the original figure with its Chinese text replaced in place by English (NN = the figure number, two digits).
+- `docs/img/figure-NN.svg`: the same figure redrawn in English as an SVG.
+- `figures/figure-NN.json`: what builds `figure-NN.jpg`: the original's URL and hash, and each line of Chinese text with its box and its English.
 - `GLOSSARY.md`: the English for every Orca term and recurring coinage. Use it; never pick a second rendering.
 - `ORCA_VERSION`: the Orca tag every chapter is verified against.
 - `scripts/orca-src.sh`: prints the path of a read-only checkout of Orca at that tag (clones it on first use into `~/.cache/orca-handbook`).
 - `scripts/check.py`: the check CI runs.
 - `scripts/render-figure.sh`: renders a figure SVG to a PNG with headless Chrome so you can look at it.
+- `scripts/ocr-figure.sh`, `scripts/translate-figure.sh`: start and build a translated figure image (see "Translating a figure").
 
 ## Writing a chapter
 
 1. Read the source file, `GLOSSARY.md`, and README.md's chapter table. The chapter's H1 is its title in that table.
 2. Translate the whole section into plain, direct American English. Keep the author's first person, the order of ideas, the headings, the lists and the bold lead-ins. Translate meaning, not word order; when an idiom has no English equivalent, say the plain thing it means. Add nothing the source does not say, outside the three sections named in "Chapter format".
-3. Figures: the source file gives each figure's URL and a transcription of its text. Redraw each figure in English as an SVG (see "Drawing a figure"), then show it like this, with the figure's text as a collapsed text version under it:
+3. Figures: the source file gives each figure's URL and a transcription of its text. Show every figure three ways: the original image with its text translated in place (see "Translating a figure"), a redraw as an SVG (see "Drawing a figure"), and its text as a collapsed text version:
 
    ````markdown
-   ![<alt text: what the figure shows, in a sentence or two>](img/figure-NN.svg)
+   ![<alt text: what the figure shows, in a sentence or two>](img/figure-NN.jpg)
+
+   *Figure N, translated from the original.*
+
+   <details>
+   <summary>Redrawn version of figure N</summary>
+
+   ![<the same alt text>](img/figure-NN.svg)
 
    *Figure N, redrawn from the original.*
+
+   </details>
 
    <details>
    <summary>Text version of figure N</summary>
@@ -32,9 +44,21 @@ English edition of one Chinese article about Orca (the multi-agent workbench, ht
    </details>
    ````
 
-   Commit no raster images (PNG, JPG). Skip a figure whose text only repeats the body, and say so under "Changes from the source".
+   Commit no other raster images: not the original, not a screenshot. Skip a figure whose text only repeats the body, and say so under "Changes from the source".
 4. Verify as described below, then correct the English wherever Orca's code disagrees with the source.
 5. End the chapter with `## Verified against Orca` and `## Changes from the source`, in that order.
+
+## Translating a figure
+
+The original images are the author's. The translated copy keeps the artwork and replaces only the text, by erasing each line of Chinese and drawing English over it. `figures/figure-NN.json` says how; `docs/img/figure-NN.jpg` is built from it. Start from `figures/figure-01.json`.
+
+1. `scripts/ocr-figure.sh N > figures/figure-NN.json` (macOS) lists every line of Chinese in figure N with its box `[x, y, w, h]` in pixels. Vision can merge two texts into one line or split one in two: compare with the image (`read` the original from its `source` URL) and fix the boxes by hand. Add a line for any text it missed.
+2. Fill in each `"text"` with the English. It follows the chapter as it now reads, corrections included, and uses `GLOSSARY.md`'s terms. English runs longer than Chinese, so shorten: the text version carries the full wording. Never change what a line claims.
+3. A line takes these keys besides `zh`, `box` and `text`: `align` (`left`, `center` or `right`; default `left`), `weight` (default 600), `size` (the largest font size to try, in pixels; it shrinks to fit), `maxw` and `maxh` (the area the text may fill; default is about the box), `group` (lines in one group share the smallest size, so a list looks even), `color` (default: the original ink), `dx` and `dy` (nudges), `pad` (margin erased around the box; negative erases less than the box, for text that nearly fills a banner or pill whose edge the box overshoots), `fill` (a `#rrggbb` colour to erase with when the automatic fill is wrong), `erase` (a `[x, y, w, h]` area to erase instead of the box; give two tightly stacked lines one shared area and set `noerase: true` on the second), and `keep: true` (leave a line that is already English, or a label that belongs to the artwork).
+4. A bullet's box includes its dot: move the box's `x` right by the dot's width so the dot stays, and shrink `w` to match.
+5. `scripts/translate-figure.sh NN` downloads the original into `~/.cache/orca-handbook/originals` (checked against `sha256`), builds `docs/img/figure-NN.jpg`, and prints each line's font size. It exits 2 and marks a line `OVERFLOW` when the text does not fit, and `UNTRANSLATED` when a line has no `text`.
+6. Read the JPG. No Chinese left, no text clipped or running over the artwork, no smudge where a line was erased, sizes even within a list, and nothing in the image that the chapter contradicts. Fix the spec and build again until it is clean.
+7. `python3 scripts/check.py NN` rejects a spec with Chinese in an English `text`, a line with no English that is not `keep`, a `keep` on a Chinese line, or a JPG with no spec. It cannot see the image; the read in step 6 is how you check that.
 
 ## Drawing a figure
 

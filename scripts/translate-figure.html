@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Replaces the Chinese text of a figure in place. Driven by scripts/translate-figure.sh in headless Chrome:
+     ?spec=<file URL of figures/figure-NN.json>&image=<file URL of the original image>.
+     Each spec line is erased (the rows just above and below its box are interpolated across it), then its English
+     text is drawn in the colour of the original ink. The artwork is untouched. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff}canvas{display:block}pre{display:none}</style></head>
+<body><canvas id="c"></canvas><pre id="report"></pre>
+<script>
+const FONT = '"Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif';
+const q = new URLSearchParams(location.search);
+(async () => {
+  const spec = await (await fetch(q.get('spec'))).json();
+  const img = new Image();
+  img.src = q.get('image');
+  await img.decode();
+  const W = img.naturalWidth, H = img.naturalHeight;
+  const c = document.getElementById('c');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0);
+  const orig = ctx.getImageData(0, 0, W, H);
+  const px = (x, y) => { x = Math.max(0, Math.min(W - 1, x)); y = Math.max(0, Math.min(H - 1, y)); const i = (y * W + x) * 4; return [orig.data[i], orig.data[i + 1], orig.data[i + 2]]; };
+  const med = a => { const s = a.slice().sort((p, r) => p - r); return s[s.length >> 1]; };
+  const dist = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
+  const report = [];
+
+  // Erase a line: the padded box is repainted from its own top and bottom rows. On an even background that is one
+  // flat colour; on a gradient the two rows (median-filtered, so glyph strokes drop out) are blended down the box.
+  function erase(l) {
+    const [x, y, w, h] = l.erase || l.box;
+    const pad = l.pad ?? Math.max(3, Math.round(h * 0.1));
+    const x0 = Math.max(0, x - pad), x1 = Math.min(W, x + w + pad), y0 = Math.max(0, y - pad), y1 = Math.min(H, y + h + pad);
+    const n = x1 - x0, m = y1 - y0;
+    const rowMed = (yy0, yy1) => Array.from({ length: n }, (_, i) => [0, 1, 2].map(k => med([yy0, yy0 + 1, yy0 + 2].filter(yy => yy < H).map(yy => px(x0 + i, Math.min(yy, yy1))[k]))));
+    const top = rowMed(y0, y1 - 1), bot = rowMed(Math.max(y0, y1 - 3), y1 - 1);
+    const all = top.concat(bot);
+    const g = [0, 1, 2].map(k => med(all.map(p => p[k])));
+    const fill = l.fill ? (l.fill.startsWith('#') ? [1, 3, 5].map(i => parseInt(l.fill.slice(i, i + 2), 16)) : null) : null;
+    const even = !!fill || all.filter(p => dist(p, g) <= 16).length / all.length >= 0.6;
+    const smooth = row => row.map((_, i) => [0, 1, 2].map(k => med(row.slice(Math.max(0, i - 15), i + 16).map(p => p[k]))));
+    const T = even ? null : smooth(top), B = even ? null : smooth(bot);
+    const out = ctx.getImageData(x0, y0, n, m);
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < m; j++) {
+        const f = j / Math.max(1, m - 1), o = (j * n + i) * 4;
+        for (let k = 0; k < 3; k++) out.data[o + k] = even ? (fill || g)[k] : Math.round(T[i][k] * (1 - f) + B[i][k] * f);
+      }
+    }
+    ctx.putImageData(out, x0, y0);
+    l._bg = fill || g;
+  }
+
+  function inkColor(l) {
+    const [x, y, w, h] = l.box, ps = [];
+    if (!l._bg) {  // noerase: the background was repainted by another line's erase
+      const edge = [];
+      for (let xx = x; xx < x + w; xx += 2) edge.push(px(xx, y), px(xx, y + h - 1));
+      l._bg = [0, 1, 2].map(k => med(edge.map(p => p[k])));
+    }
+    for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { const p = px(xx, yy); ps.push([dist(p, l._bg), p]); }
+    ps.sort((a, b) => b[0] - a[0]);
+    const top = ps.slice(0, Math.max(8, Math.floor(ps.length * 0.02)));
+    const k = [0, 1, 2].map(i => Math.round(top.reduce((s, e) => s + e[1][i], 0) / top.length));
+    return `rgb(${k[0]},${k[1]},${k[2]})`;
+  }
+
+  function wrap(text, font, maxw) {
+    ctx.font = font;
+    const out = [];
+    for (const para of text.split('\n')) {
+      let cur = '';
+      for (const word of para.split(' ')) {
+        const t = cur ? cur + ' ' + word : word;
+        if (cur && ctx.measureText(t).width > maxw) { out.push(cur); cur = word; } else cur = t;
+      }
+      out.push(cur);
+    }
+    return out;
+  }
+
+  const todo = spec.lines.filter(l => !l.keep);
+  for (const l of todo) {
+    if (!l.text) { report.push(`UNTRANSLATED ${JSON.stringify(l.zh || '')} at ${l.box}`); continue; }
+    if (!l.noerase) erase(l);
+  }
+  const lines = todo.filter(l => l.text);
+
+  // Pass 1: the largest size at which each line fits its box; lines in one group share the smallest.
+  for (const l of lines) {
+    const [, , w, h] = l.box;
+    l._weight = l.weight || 600;
+    l._lh = l.ls || 1.16;
+    l._maxw = l.maxw || w * 1.08;
+    l._maxh = l.maxh || h * 1.05;
+    let size = l.size || Math.round(h * 0.85);
+    const min = Math.round(size * 0.5);
+    for (;;) {
+      const ls = wrap(l.text, `${l._weight} ${size}px ${FONT}`, l._maxw);
+      const widest = Math.max(...ls.map(s => ctx.measureText(s).width));
+      if ((ls.length * size * l._lh <= l._maxh && widest <= l._maxw) || size <= min) { l._size = size; l._over = !(ls.length * size * l._lh <= l._maxh && widest <= l._maxw); break; }
+      size -= 0.5;
+    }
+  }
+  const groups = {};
+  for (const l of lines) if (l.group) groups[l.group] = Math.min(groups[l.group] ?? 1e9, l._size);
+  for (const l of lines) if (l.group) l._size = groups[l.group];
+
+  // Pass 2: draw.
+  for (const l of lines) {
+    const [x, y, w, h] = l.box;
+    const size = l._size, font = `${l._weight} ${size}px ${FONT}`;
+    const ls = wrap(l.text, font, l._maxw);
+    const widest = Math.max(...ls.map(s => ctx.measureText(s).width));
+    const align = l.align || 'left';
+    ctx.font = font; ctx.fillStyle = l.color || inkColor(l); ctx.textBaseline = 'middle'; ctx.textAlign = align;
+    const ax = (l.ax ?? (align === 'left' ? x : align === 'center' ? x + w / 2 : x + w)) + (l.dx || 0);
+    const lh = size * l._lh, cy = y + h / 2 + (l.dy || 0);
+    ls.forEach((s, i) => ctx.fillText(s, ax, cy + (i - (ls.length - 1) / 2) * lh));
+    const left = align === 'left' ? ax : align === 'center' ? ax - widest / 2 : ax - widest;
+    const off = left < 0 || left + widest > W;
+    const over = widest > l._maxw + 0.5 || ls.length * lh > l._maxh + 0.5;
+    report.push(`${over || off ? 'OVERFLOW ' : ''}${size}px ${ls.length}L ${JSON.stringify(l.text.slice(0, 40))}`);
+  }
+  emit(report);
+})().catch(e => emit(['ERROR ' + e]));
+// scripts/translate-figure.sh reads the report from Chrome's console log, one line per message.
+function emit(report) {
+  for (const line of report) console.log('FIGURE-REPORT ' + line);
+  console.log('FIGURE-REPORT END');
+}
+</script></body></html>
