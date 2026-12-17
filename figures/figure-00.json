@@ -1,0 +1,11 @@
+{
+"source": "https://pbs.twimg.com/media/HZp_Kh8a0AAhh8w?format=jpg&name=large",
+"sha256": "c37792b0509d1ea6222d7be9c0c4c0f4f3d0536385f7cec2515845252355fe16",
+"width": 1979, "height": 842,
+"lines": [
+{"zh": "ORCA 实战全攻略", "box": [739, 85, 500, 61], "text": "The complete Orca field guide", "align": "center", "weight": 800, "size": 46, "maxw": 720, "ax": 990},
+{"zh": "用好 Orca", "box": [658, 192, 693, 149], "text": "Using Orca well:", "align": "center", "weight": 800, "size": 84, "maxw": 720, "group": "title", "erase": [624, 192, 733, 304], "pad": 6, "ax": 990, "dy": -20},
+{"zh": "看这一篇就够", "box": [624, 350, 733, 146], "text": "this one article\nis all you need", "align": "center", "weight": 800, "size": 84, "maxw": 720, "maxh": 210, "group": "title", "noerase": true, "ax": 990, "dy": -31},
+{"zh": "10 个 AI 管 100 件事还不乱", "box": [638, 542, 704, 66], "text": "10 AIs running 100 things without chaos", "align": "center", "weight": 700, "size": 44, "maxw": 700, "ax": 990},
+{"zh": "37 篇 10 万字实战笔记浓缩总纲", "box": [632, 669, 713, 54], "text": "The overview distilled from\n37 field notes, 100,000 characters", "align": "center", "weight": 600, "size": 38, "maxw": 720, "maxh": 100, "ax": 990, "dy": 8}
+]}

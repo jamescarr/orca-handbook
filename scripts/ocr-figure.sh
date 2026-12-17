@@ -6,7 +6,7 @@
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 n=$1
-n=$(expr "$n" + 0)
+n=$(expr "$n" + 0 || true)  # expr exits 1 when the result is 0 (figure 0), which set -e would treat as failure
 nn=$(printf '%02d' "$n")
 cache=${ORCA_FIGURE_CACHE:-$HOME/.cache/orca-handbook}
 mkdir -p "$cache/originals"
