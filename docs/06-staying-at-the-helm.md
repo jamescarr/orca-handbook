@@ -16,9 +16,18 @@ The way to really keep your hands on the helm is to **move the line of defense f
 2. **During: the 30-second sync (the main line of defense, which holds back 90%).** For looking things up and fixing small mistakes, let the AI run at full speed. But the moment you hit one of three red lights, **(1) before a bulk cleanup or a change to the underlying structure; (2) before a big change to how bots work together, or to the schedules; (3) when you notice you've answered "OK / sure / keep going" for more than two rounds in a row and can no longer say what it's actually about to change**, stop it right there and have it spend 30 seconds explaining three things: where the root cause is, what goes into the protected zone and stays untouched, and what the end state looks like when it's done. Follow its reasoning, understand it on the spot, then let it go. No homework afterward, and not a cent of debt.
 3. **After: pay off the cognitive debt (the backstop for the 10% in deep water).** When you really do run into an unfamiliar underlying mechanism that 30 seconds can't explain, then write a diagram note to catch up.
 
+![Sync × cognitive debt: how to avoid becoming a bystander in the multi-bot era. Two cards compare the 30-second sync, done during the work, with cognitive debt, paid off afterward; three arrows give the lines of defense before, during and after; three boxes name the moments you must stop and sync; and a closing line says to hand the execution to the AI but keep the map in sync inside your own head.](img/figure-09.jpg)
+
+*Figure 9, translated from the original.*
+
+<details>
+<summary>Redrawn version of figure 9</summary>
+
 ![Sync × cognitive debt: how to avoid becoming a bystander in the multi-bot era. Two cards compare the 30-second sync, done during the work, with cognitive debt, paid off afterward; three arrows give the lines of defense before, during and after; three boxes name the moments you must stop and sync; and a closing line says to hand the execution to the AI but keep the map in sync inside your own head.](img/figure-09.svg)
 
 *Figure 9, redrawn from the original.*
+
+</details>
 
 <details>
 <summary>Text version of figure 9</summary>
@@ -88,6 +97,6 @@ The 30-second sync, its three red lights and three questions, the 90% and 10% sp
 - Full-text index: the source says Orca keeps a local full-text index and searches the text of conversations at once. In Orca the full-text index is off until you turn on "Search inside sessions" (Settings, Agent Session Search); until then the panel's search matches each session's details and message previews. The English says so.
 - 15 ms: nothing in Orca's code or docs gives a search time, so "about 15 milliseconds" is stated as what the author reports.
 - Dragging: the source says to drag a result to the tab bar. In Orca you drag the session's title ("Drag to resume in a new tab") onto a pane of the workspace: dropped in the middle of a pane it opens in a new tab there, dropped near an edge it opens in a new split. The tab bar is not a drop target, and a drop that lands on no pane shows "Drop onto a terminal pane to resume this session." The English says "onto a pane of your workspace".
-- Figure 9 is redrawn as an English SVG image (`docs/img/figure-09.svg`). Its text is repeated in a collapsed text version under the image: its title, then three tables (the comparison of sync and cognitive debt, the three stages, and the three moments to stop), then its closing line.
+- Figure 9 is shown three ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-09.jpg`); the artwork is the author's, and the words are shortened to fit and follow this chapter. A redrawn SVG (`docs/img/figure-09.svg`) says the same without the original's artwork. The collapsed text version has the full wording: its title, then three tables (the comparison of sync and cognitive debt, the three stages, and the three moments to stop), then its closing line.
 - Idioms are rendered by meaning: "abandon the pit and never pay" becomes "abandon them and never pay at all," "not a single IOU owed" becomes "not a cent of debt," and "deep-water zone" is kept as "deep water."
 - "Try it" is new; the source has no example. It turns the section's three questions into a prompt.
