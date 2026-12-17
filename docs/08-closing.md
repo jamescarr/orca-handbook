@@ -4,7 +4,7 @@
 
 After two days of getting to the bottom of Orca, my biggest takeaway is actually very simple:
 
-In the multi-AI era, what really sets one person's output apart from another's has never been how many top-tier subscriptions you pay for or how many prompts you have memorized. It is the moment you stop treating yourself as "the switchboard operator for dozens of chat windows" and start using **fixed roles with a clear division of labor, live Items, background automation run front of house, back of house, and the 30-second sync**, so that 10 AIs carry 100 things for you quietly, under control, and more steadily the longer they run.
+In the multi-AI era, what really sets one person's output apart from another's has never been how many top-tier subscriptions you pay for or how many prompts you have memorized. It is the moment you stop treating yourself as "the switchboard operator for dozens of chat windows" and start using **fixed roles with a clear division of labor, live Items, background automation split into front of house and back of house, and the 30-second sync**, so that 10 AIs carry 100 things for you quietly, under control, and more steadily the longer they run.
 
 **Hand 100% of the execution to AI, but the map of the system and the right to decide stay in your own hands, always.**
 
