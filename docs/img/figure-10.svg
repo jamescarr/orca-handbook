@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Using Orca well: map of all 37 field notes</title>
+  <desc id="d">Two days of hands-on work, 100,000+ characters and 91 diagrams, in 6 groups to look things up by. Six cards, one per group. 01, Interface and keyboard flow (13 notes): 01–04 Home Chat and side chats · closing tabs and notifications; 06 Four groups of essential shortcuts for keyboard-only work · 09 Crescent-moon sleep; 13–16 Right-click menu · filters · workspace statuses; 26 The Project Group drawer · 29 Several chats side by side. 02, Multi-bot organization (7 notes): 07 Running 100+ projects with 10 bots or fewer; 08 Bound project as an access card · 11 Three layers of roles; 12 Rule inheritance · 18 The upper and lower sections; 19 Three pieces of ballast · 21 Hand to bot. 03, Items and what’s under the hood (5 notes): 17 The philosophy that a chat is not a task; 20 Six status engines and the five-layer funnel against overflow; 31 Four fatal flaws of chat alone · 32 Switching back to a deep chat; 37 Three SQLite tables × the post-office wake-up. 04, The two sections working together, and automation (4 notes): 33 0 to 1 in the Projects section · 1 to N handed to a bot; 35 Chatting by hand at the front × mining in the back; 28 Roster × Item × loop; 25 Native webhooks and their 4 guardrails. 05, Foundation: orchestration and history (5 notes): 15 Worktrees · 22 Parent and child worktrees; 23 Local CLI orchestration and its 4 guardrails; 24 The truth about the Workspace board, and the big cleanup; 27 AI Vault brings together the history of 26 tools. 06, Long-term goals and mindset (3 notes): 30 The folder × window × Item iron triangle; 34 Three layers of compounding from wrestling with tools; 36 30-second sync × cognitive debt; Hand execution to the AI; keep the map in your own hands. Footer: The complete field reference, with every diagram: luolaoshi.club/guides/orca.</desc>
+  <rect width="1200" height="800" fill="#faf7f0"/>
+
+  <text x="600" y="54" text-anchor="middle" font-size="40" font-weight="800" fill="#1f2328">Using Orca well: map of all 37 field notes</text>
+  <text x="600" y="88" text-anchor="middle" font-size="20" fill="#1f2328">Two days of hands-on work, 100,000+ characters and 91 diagrams, in 6 groups to look things up by</text>
+  <line x1="20" y1="104" x2="1180" y2="104" stroke="#1f2328" stroke-width="2"/>
+
+  <!-- Group 01 -->
+  <g transform="translate(20 118)">
+    <rect width="374" height="298" rx="8" fill="#fff" stroke="#1f3f6e" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H366a8 8 0 0 1 8 8V76H0Z" fill="#1f3f6e"/>
+    <text x="18" y="42" font-size="34" font-weight="800" fill="#fff">01</text>
+    <text x="18" y="64" font-size="16" fill="#fff">(13 notes)</text>
+    <text font-size="18" font-weight="700" fill="#fff"><tspan x="104" y="33">Interface and keyboard</tspan><tspan x="104" y="57">flow</tspan></text>
+    <g fill="#1f3f6e"><circle cx="24" cy="99" r="4"/><circle cx="24" cy="145" r="4"/><circle cx="24" cy="211" r="4"/><circle cx="24" cy="257" r="4"/></g>
+    <g font-size="16" fill="#1f2328">
+      <text><tspan x="38" y="104" font-weight="700" fill="#1f3f6e">01–04</tspan><tspan> Home Chat and side chats ·</tspan><tspan x="38" dy="20">closing tabs and notifications</tspan></text>
+      <text><tspan x="38" y="150" font-weight="700" fill="#1f3f6e">06</tspan><tspan> Four groups of essential</tspan><tspan x="38" dy="20">shortcuts for keyboard-only work ·</tspan><tspan x="38" dy="20" font-weight="700" fill="#1f3f6e">09</tspan><tspan> Crescent-moon sleep</tspan></text>
+      <text><tspan x="38" y="216" font-weight="700" fill="#1f3f6e">13–16</tspan><tspan> Right-click menu · filters ·</tspan><tspan x="38" dy="20">workspace statuses</tspan></text>
+      <text><tspan x="38" y="262" font-weight="700" fill="#1f3f6e">26</tspan><tspan> The Project Group drawer ·</tspan><tspan x="38" dy="20" font-weight="700" fill="#1f3f6e">29</tspan><tspan> Several chats side by side</tspan></text>
+    </g>
+  </g>
+
+  <!-- Group 02 -->
+  <g transform="translate(413 118)">
+    <rect width="374" height="298" rx="8" fill="#fff" stroke="#b8741a" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H366a8 8 0 0 1 8 8V76H0Z" fill="#b8741a"/>
+    <text x="18" y="42" font-size="34" font-weight="800" fill="#fff">02</text>
+    <text x="18" y="64" font-size="16" fill="#fff">(7 notes)</text>
+    <text font-size="18" font-weight="700" fill="#fff"><tspan x="104" y="33">Multi-bot</tspan><tspan x="104" y="57">organization</tspan></text>
+    <g fill="#b8741a"><circle cx="24" cy="99" r="4"/><circle cx="24" cy="145" r="4"/><circle cx="24" cy="191" r="4"/><circle cx="24" cy="237" r="4"/></g>
+    <g font-size="16" fill="#1f2328">
+      <text><tspan x="38" y="104" font-weight="700" fill="#b8741a">07</tspan><tspan> Running 100+ projects with</tspan><tspan x="38" dy="20">10 bots or fewer</tspan></text>
+      <text><tspan x="38" y="150" font-weight="700" fill="#b8741a">08</tspan><tspan> Bound project as an access card ·</tspan><tspan x="38" dy="20" font-weight="700" fill="#b8741a">11</tspan><tspan> Three layers of roles</tspan></text>
+      <text><tspan x="38" y="196" font-weight="700" fill="#b8741a">12</tspan><tspan> Rule inheritance ·</tspan><tspan x="38" dy="20" font-weight="700" fill="#b8741a">18</tspan><tspan> The upper and lower sections</tspan></text>
+      <text><tspan x="38" y="242" font-weight="700" fill="#b8741a">19</tspan><tspan> Three pieces of ballast ·</tspan><tspan x="38" dy="20" font-weight="700" fill="#b8741a">21</tspan><tspan> Hand to bot</tspan></text>
+    </g>
+  </g>
+
+  <!-- Group 03 -->
+  <g transform="translate(806 118)">
+    <rect width="374" height="298" rx="8" fill="#fff" stroke="#a8322d" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H366a8 8 0 0 1 8 8V76H0Z" fill="#a8322d"/>
+    <text x="18" y="42" font-size="34" font-weight="800" fill="#fff">03</text>
+    <text x="18" y="64" font-size="16" fill="#fff">(5 notes)</text>
+    <text font-size="18" font-weight="700" fill="#fff"><tspan x="104" y="33">Items and what’s</tspan><tspan x="104" y="57">under the hood</tspan></text>
+    <g fill="#a8322d"><circle cx="24" cy="99" r="4"/><circle cx="24" cy="145" r="4"/><circle cx="24" cy="191" r="4"/><circle cx="24" cy="237" r="4"/></g>
+    <g font-size="16" fill="#1f2328">
+      <text><tspan x="38" y="104" font-weight="700" fill="#a8322d">17</tspan><tspan> The philosophy that a chat</tspan><tspan x="38" dy="20">is not a task</tspan></text>
+      <text><tspan x="38" y="150" font-weight="700" fill="#a8322d">20</tspan><tspan> Six status engines and the</tspan><tspan x="38" dy="20">five-layer funnel against overflow</tspan></text>
+      <text><tspan x="38" y="196" font-weight="700" fill="#a8322d">31</tspan><tspan> Four fatal flaws of chat alone ·</tspan><tspan x="38" dy="20" font-weight="700" fill="#a8322d">32</tspan><tspan> Switching back to a deep chat</tspan></text>
+      <text><tspan x="38" y="242" font-weight="700" fill="#a8322d">37</tspan><tspan> Three SQLite tables ×</tspan><tspan x="38" dy="20">the post-office wake-up</tspan></text>
+    </g>
+  </g>
+
+  <!-- Group 04 -->
+  <g transform="translate(20 428)">
+    <rect width="374" height="298" rx="8" fill="#fff" stroke="#1f6b4f" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H366a8 8 0 0 1 8 8V76H0Z" fill="#1f6b4f"/>
+    <text x="18" y="42" font-size="34" font-weight="800" fill="#fff">04</text>
+    <text x="18" y="64" font-size="16" fill="#fff">(4 notes)</text>
+    <text font-size="18" font-weight="700" fill="#fff"><tspan x="104" y="33">The two sections working</tspan><tspan x="104" y="57">together, and automation</tspan></text>
+    <g fill="#1f6b4f"><circle cx="24" cy="99" r="4"/><circle cx="24" cy="145" r="4"/><circle cx="24" cy="191" r="4"/><circle cx="24" cy="217" r="4"/></g>
+    <g font-size="16" fill="#1f2328">
+      <text><tspan x="38" y="104" font-weight="700" fill="#1f6b4f">33</tspan><tspan> 0 to 1 in the Projects section ·</tspan><tspan x="38" dy="20">1 to N handed to a bot</tspan></text>
+      <text><tspan x="38" y="150" font-weight="700" fill="#1f6b4f">35</tspan><tspan> Chatting by hand at the front ×</tspan><tspan x="38" dy="20">mining in the back</tspan></text>
+      <text><tspan x="38" y="196" font-weight="700" fill="#1f6b4f">28</tspan><tspan> Roster × Item × loop</tspan></text>
+      <text><tspan x="38" y="222" font-weight="700" fill="#1f6b4f">25</tspan><tspan> Native webhooks and their</tspan><tspan x="38" dy="20">4 guardrails</tspan></text>
+    </g>
+  </g>
+
+  <!-- Group 05 -->
+  <g transform="translate(413 428)">
+    <rect width="374" height="298" rx="8" fill="#fff" stroke="#2e6da4" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H366a8 8 0 0 1 8 8V76H0Z" fill="#2e6da4"/>
+    <text x="18" y="42" font-size="34" font-weight="800" fill="#fff">05</text>
+    <text x="18" y="64" font-size="16" fill="#fff">(5 notes)</text>
+    <text font-size="18" font-weight="700" fill="#fff"><tspan x="104" y="33">Foundation: orchestration</tspan><tspan x="104" y="57">and history</tspan></text>
+    <g fill="#2e6da4"><circle cx="24" cy="99" r="4"/><circle cx="24" cy="145" r="4"/><circle cx="24" cy="191" r="4"/><circle cx="24" cy="237" r="4"/></g>
+    <g font-size="16" fill="#1f2328">
+      <text><tspan x="38" y="104" font-weight="700" fill="#2e6da4">15</tspan><tspan> Worktrees ·</tspan><tspan x="38" dy="20" font-weight="700" fill="#2e6da4">22</tspan><tspan> Parent and child worktrees</tspan></text>
+      <text><tspan x="38" y="150" font-weight="700" fill="#2e6da4">23</tspan><tspan> Local CLI orchestration and</tspan><tspan x="38" dy="20">its 4 guardrails</tspan></text>
+      <text><tspan x="38" y="196" font-weight="700" fill="#2e6da4">24</tspan><tspan> The truth about the Workspace</tspan><tspan x="38" dy="20">board, and the big cleanup</tspan></text>
+      <text><tspan x="38" y="242" font-weight="700" fill="#2e6da4">27</tspan><tspan> AI Vault brings together the</tspan><tspan x="38" dy="20">history of 26 tools</tspan></text>
+    </g>
+  </g>
+
+  <!-- Group 06 -->
+  <g transform="translate(806 428)">
+    <rect width="374" height="298" rx="8" fill="#fff" stroke="#1f2328" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H366a8 8 0 0 1 8 8V76H0Z" fill="#1f2328"/>
+    <text x="18" y="42" font-size="34" font-weight="800" fill="#fff">06</text>
+    <text x="18" y="64" font-size="16" fill="#fff">(3 notes)</text>
+    <text font-size="18" font-weight="700" fill="#fff"><tspan x="104" y="33">Long-term goals</tspan><tspan x="104" y="57">and mindset</tspan></text>
+    <g fill="#1f2328"><circle cx="24" cy="99" r="4"/><circle cx="24" cy="145" r="4"/><circle cx="24" cy="191" r="4"/><circle cx="24" cy="217" r="4"/></g>
+    <g font-size="16" fill="#1f2328">
+      <text><tspan x="38" y="104" font-weight="700" fill="#1f2328">30</tspan><tspan> The folder × window × Item</tspan><tspan x="38" dy="20">iron triangle</tspan></text>
+      <text><tspan x="38" y="150" font-weight="700" fill="#1f2328">34</tspan><tspan> Three layers of compounding</tspan><tspan x="38" dy="20">from wrestling with tools</tspan></text>
+      <text><tspan x="38" y="196" font-weight="700" fill="#1f2328">36</tspan><tspan> 30-second sync × cognitive debt</tspan></text>
+      <text><tspan x="38" y="222">Hand execution to the AI; keep</tspan><tspan x="38" dy="20">the map in your own hands</tspan></text>
+    </g>
+  </g>
+
+  <rect x="20" y="738" width="1160" height="50" rx="8" fill="#1f2328"/>
+  <text x="600" y="770" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">The complete field reference, with every diagram: luolaoshi.club/guides/orca</text>
+</svg>
