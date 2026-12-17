@@ -35,5 +35,5 @@
 {"zh": "25 原生Webhook与4道护栏", "box": [68, 785, 407, 36], "text": "25 Native webhooks, 4 guardrails", "size": 25, "maxw": 425, "group": "b", "dy": 3},
 {"zh": "27 AI Vault 统管26家历史", "box": [577, 785, 376, 36], "text": "27 AI Vault gathers 26 tools’ history", "size": 25, "maxw": 425, "group": "b", "dy": 3},
 {"zh": "执行交AI·地图握自己手里", "box": [1086, 785, 387, 36], "text": "AI executes · you keep the map", "size": 25, "maxw": 425, "group": "b", "dy": 3},
-{"zh": "完整实战百科与全套图解查阅：luolaoshi.club/guides/orca", "box": [104, 920, 1350, 63], "text": "The complete field reference, with every diagram: luolaoshi.club/guides/orca", "align": "center", "weight": 700, "size": 44, "maxw": 1400}
+{"zh": "完整实战百科与全套图解查阅：luolaoshi.club/guides/orca", "box": [104, 920, 1350, 63], "text": "The complete field reference, with every diagram: luolaoshi.club/guides/orca", "align": "center", "weight": 700, "size": 44, "maxw": 1400, "blend": true}
 ]}
