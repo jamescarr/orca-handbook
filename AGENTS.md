@@ -46,7 +46,7 @@ Start from `docs/img/figure-01.svg`: copy its palette, type, card structure and 
 - Illustrations (mascots, scenes) are not reproduced. Use simple line icons, number badges or plain shapes drawn in SVG. Never embed a raster, and use no `<image>`, `<foreignObject>`, `<script>` or external `href`.
 - Accessibility: `role="img"` on the root, with a `<title>` and a `<desc>` that say what the figure says.
 - Look at it: run `scripts/render-figure.sh docs/img/figure-NN.svg` and read the PNG it prints. Nothing may be clipped, overlap or leave the canvas, and every line must read at 1200 px wide. Fix and render again until it is clean.
-- `python3 scripts/check.py NN` rejects an SVG that is not well-formed, has no `viewBox`, contains Chinese or uses a forbidden element. It cannot see layout; the render is how you check that.
+- `python3 scripts/check.py NN` rejects an SVG that is not well-formed, has no `viewBox`, has `width`/`height` that differ from it, contains Chinese or uses a forbidden element. It also rejects a `*Figure N, redrawn from the original.*` caption that is not directly under `![…](img/figure-NN.svg)` with the same N. It cannot see layout; the render is how you check that.
 
 ## Verifying against Orca
 
