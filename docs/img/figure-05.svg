@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">What Items are really for: a cheat sheet</title>
+  <desc id="d">If chat already gets the work done, why do you still need Items once you run many bots? Four cards compare chat only with Items. 1, the boss’s 10-second sign-off tray (Needs you): with chat only you dig through 20 windows to find who is asking you; with Items, decisions get their own place at the top, with buttons. 2, an alarm clock that keeps things from sinking (Waiting): with chat only you forget a review or a reply mid-conversation; with Items, an Item put on Waiting with nothing set to wake it gets one check-back after 3 days. 3, a clean medical chart across chats (the status ledger): chat is 80% a running log of errors and trial and error; an Item pins only the done criteria, the workers and the evidence. 4, a hard lock against false closes (no loose ends left): with chat only the AI says it’s done but the pull request isn’t merged; with Items, the bot’s close is refused while a live worker or an open pull request is linked. Below, two panels. No Item needed (just finish it in chat): you’re at your desk and can ask and finish within 10 minutes, such as looking something up, writing a note or changing two lines. An Item is a must (the dashboard for managing 8 employees): the work runs across days, waits on outside replies or reviews, or is handed to a bot to run in the background.</desc>
+  <rect width="1200" height="800" fill="#faf7f0"/>
+
+  <text x="600" y="60" text-anchor="middle" font-size="44" font-weight="800" fill="#1f2328">What Items are really for: a cheat sheet</text>
+  <text x="600" y="104" text-anchor="middle" font-size="22" fill="#1f2328">If chat already gets the work done, why do you still need Items once you run many bots?</text>
+  <line x1="20" y1="128" x2="1180" y2="128" stroke="#1f2328" stroke-width="2"/>
+
+  <!-- Card 1 -->
+  <g transform="translate(20 146)">
+    <rect width="570" height="232" rx="8" fill="#fff" stroke="#1f3f6e" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V72H0Z" fill="#1f3f6e"/>
+    <text font-size="22" font-weight="700" fill="#fff"><tspan x="20" y="31">1. The boss’s 10-second sign-off tray</tspan><tspan x="20" y="59">(Needs you)</tspan></text>
+    <text x="20" y="106" font-size="18" font-weight="700" fill="#57606a">Chat only</text>
+    <text font-size="18" fill="#1f2328"><tspan x="132" y="106">Dig through 20 windows to find who</tspan><tspan x="132" dy="23">is asking you</tspan></text>
+    <line x1="20" y1="144" x2="550" y2="144" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="20" y="170" font-size="18" font-weight="700" fill="#1f3f6e">With Items</text>
+    <text font-size="18" fill="#1f2328"><tspan x="132" y="170">Decisions get their own place at the</tspan><tspan x="132" dy="23">top, with buttons</tspan></text>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(610 146)">
+    <rect width="570" height="232" rx="8" fill="#fff" stroke="#b8741a" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V72H0Z" fill="#b8741a"/>
+    <text font-size="22" font-weight="700" fill="#fff"><tspan x="20" y="31">2. An alarm clock that keeps things</tspan><tspan x="20" y="59">from sinking (Waiting)</tspan></text>
+    <text x="20" y="106" font-size="18" font-weight="700" fill="#57606a">Chat only</text>
+    <text font-size="18" fill="#1f2328"><tspan x="132" y="106">Waiting on a review or a reply, you</tspan><tspan x="132" dy="23">forget it mid-conversation</tspan></text>
+    <line x1="20" y1="144" x2="550" y2="144" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="20" y="170" font-size="18" font-weight="700" fill="#b8741a">With Items</text>
+    <text font-size="18" fill="#1f2328"><tspan x="132" y="170">Put on Waiting with nothing set to</tspan><tspan x="132" dy="23">wake it, the Item gets one check-back</tspan><tspan x="132" dy="23">after 3 days</tspan></text>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(20 394)">
+    <rect width="570" height="232" rx="8" fill="#fff" stroke="#1f6b4f" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V72H0Z" fill="#1f6b4f"/>
+    <text font-size="22" font-weight="700" fill="#fff"><tspan x="20" y="31">3. A clean medical chart across chats</tspan><tspan x="20" y="59">(the status ledger)</tspan></text>
+    <text x="20" y="106" font-size="18" font-weight="700" fill="#57606a">Chat only</text>
+    <text font-size="18" fill="#1f2328"><tspan x="132" y="106">80% is a running log of errors and</tspan><tspan x="132" dy="23">trial and error</tspan></text>
+    <line x1="20" y1="144" x2="550" y2="144" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="20" y="170" font-size="18" font-weight="700" fill="#1f6b4f">With Items</text>
+    <text font-size="18" fill="#1f2328"><tspan x="132" y="170">Pins only the done criteria, the workers</tspan><tspan x="132" dy="23">and the evidence</tspan></text>
+  </g>
+
+  <!-- Card 4 -->
+  <g transform="translate(610 394)">
+    <rect width="570" height="232" rx="8" fill="#fff" stroke="#a8322d" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V72H0Z" fill="#a8322d"/>
+    <text font-size="22" font-weight="700" fill="#fff"><tspan x="20" y="31">4. A hard lock against false closes</tspan><tspan x="20" y="59">(no loose ends left)</tspan></text>
+    <text x="20" y="106" font-size="18" font-weight="700" fill="#57606a">Chat only</text>
+    <text font-size="18" fill="#1f2328"><tspan x="132" y="106">The AI says it’s done, but the pull</tspan><tspan x="132" dy="23">request isn’t merged</tspan></text>
+    <line x1="20" y1="144" x2="550" y2="144" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="20" y="170" font-size="18" font-weight="700" fill="#a8322d">With Items</text>
+    <text font-size="18" fill="#1f2328"><tspan x="132" y="170">With a live worker or an open pull</tspan><tspan x="132" dy="23">request, the bot’s close is refused</tspan></text>
+  </g>
+
+  <!-- Panel: no Item needed -->
+  <g transform="translate(20 640)">
+    <rect width="570" height="146" rx="8" fill="#fff"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V58H0Z" fill="#dcefe4"/>
+    <rect width="570" height="146" rx="8" fill="none" stroke="#1f6b4f" stroke-width="2"/>
+    <g stroke="#1f2328" stroke-width="4" stroke-linecap="round"><line x1="22" y1="19" x2="42" y2="39"/><line x1="42" y1="19" x2="22" y2="39"/></g>
+    <text x="58" y="25" font-size="20" font-weight="700" fill="#1f2328">No Item needed</text>
+    <text x="58" y="48" font-size="17" fill="#1f2328">(just finish it in chat)</text>
+    <text font-size="18" fill="#1f2328" text-anchor="middle"><tspan x="285" y="86">You’re at your desk and can ask and finish</tspan><tspan x="285" dy="23">within 10 minutes: looking something up,</tspan><tspan x="285" dy="23">writing a note, changing two lines</tspan></text>
+  </g>
+
+  <!-- Panel: an Item is a must -->
+  <g transform="translate(610 640)">
+    <rect width="570" height="146" rx="8" fill="#fff"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V58H0Z" fill="#dbe7f5"/>
+    <rect width="570" height="146" rx="8" fill="none" stroke="#1f3f6e" stroke-width="2"/>
+    <path d="M20 30l8 9 16-20" fill="none" stroke="#1f2328" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="58" y="25" font-size="20" font-weight="700" fill="#1f2328">An Item is a must</text>
+    <text x="58" y="48" font-size="17" fill="#1f2328">(the dashboard for managing 8 employees)</text>
+    <text font-size="18" fill="#1f2328" text-anchor="middle"><tspan x="285" y="86">The work runs across days, waits on outside</tspan><tspan x="285" dy="23">replies or reviews, or is handed to a bot to</tspan><tspan x="285" dy="23">run in the background</tspan></text>
+  </g>
+</svg>
