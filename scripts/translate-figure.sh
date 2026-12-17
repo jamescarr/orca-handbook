@@ -6,7 +6,7 @@
 # Needs headless Chrome (or Brave, Chromium), curl, python3 and, for the JPEG, macOS sips.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
-nn=$1
+nn=$(printf '%02d' "$(expr "$1" + 0)")
 spec=$root/figures/figure-$nn.json
 [ -f "$spec" ] || { echo "translate-figure: no $spec" >&2; exit 1; }
 field() { python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$spec" "$1"; }
@@ -14,7 +14,7 @@ url=$(field source); sha=$(field sha256); w=$(field width); h=$(field height)
 cache=${ORCA_FIGURE_CACHE:-$HOME/.cache/orca-handbook}/originals
 mkdir -p "$cache"
 orig=$cache/figure-$nn.jpg
-[ -f "$orig" ] || curl -fsSL "$url" -o "$orig"
+[ -f "$orig" ] || { curl -fsSL "$url" -o "$orig.$$" && mv "$orig.$$" "$orig"; }
 got=$(shasum -a 256 "$orig" | cut -d' ' -f1)
 [ "$got" = "$sha" ] || { echo "translate-figure: the original at $url differs from the sha256 in the spec ($got)" >&2; exit 1; }
 for c in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \

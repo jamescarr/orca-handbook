@@ -139,6 +139,11 @@ def spec_problems(path):
         if key not in spec:
             problems.append(f'spec has no "{key}"')
     for n, line in enumerate(spec.get("lines", []), 1):
+        if not isinstance(line, dict):
+            problems.append(f"spec line {n}: not an object")
+            continue
+        if "fill" in line and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(line["fill"])):
+            problems.append(f"spec line {n}: fill must be #rrggbb")
         box = line.get("box")
         if not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, int) for v in box)):
             problems.append(f"spec line {n}: box must be four integers [x, y, w, h]")

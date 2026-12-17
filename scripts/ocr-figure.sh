@@ -6,22 +6,24 @@
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 n=$1
+n=$(expr "$n" + 0)
 nn=$(printf '%02d' "$n")
 cache=${ORCA_FIGURE_CACHE:-$HOME/.cache/orca-handbook}
 mkdir -p "$cache/originals"
 url=$(grep -h -o "^!\[图 $n\]([^)]*)" "$root"/source/zh/*.md | sed 's/^[^(]*(//; s/)$//' | head -n 1)
 [ -n "$url" ] || { echo "ocr-figure: no figure $n in source/zh" >&2; exit 1; }
 orig=$cache/originals/figure-$nn.jpg
-[ -f "$orig" ] || curl -fsSL "$url" -o "$orig"
+[ -f "$orig" ] || { curl -fsSL "$url" -o "$orig.$$" && mv "$orig.$$" "$orig"; }
 bin=$cache/ocr-figure
 if [ ! -x "$bin" ]; then
-  swiftc -O "$root/scripts/ocr-figure.swift" -o "$bin" >/dev/null 2>&1 || {
+  swiftc -O "$root/scripts/ocr-figure.swift" -o "$bin.$$" >/dev/null 2>&1 || {
     # An SDK newer than the compiler fails to build; try each installed one.
     for sdk in /Library/Developer/CommandLineTools/SDKs/MacOSX*.sdk; do
-      swiftc -O -sdk "$sdk" "$root/scripts/ocr-figure.swift" -o "$bin" >/dev/null 2>&1 && break
+      swiftc -O -sdk "$sdk" "$root/scripts/ocr-figure.swift" -o "$bin.$$" >/dev/null 2>&1 && break
     done
   }
-  [ -x "$bin" ] || { echo "ocr-figure: could not build scripts/ocr-figure.swift (needs swiftc and a matching SDK)" >&2; exit 1; }
+  [ -x "$bin.$$" ] || { echo "ocr-figure: could not build scripts/ocr-figure.swift (needs swiftc and a matching SDK)" >&2; exit 1; }
+  mv "$bin.$$" "$bin"
 fi
 sha=$(shasum -a 256 "$orig" | cut -d' ' -f1)
 tmp=$(mktemp)
