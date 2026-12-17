@@ -13,8 +13,14 @@ Once I had dug through the filtering rules underneath, I could only applaud: **t
 
 Once I had these routing rules figured out, the whole life cycle of a project fell into place: **in the early 0 to 1 stage, talk it through by hand in the Projects section and put an AGENTS.md in the root folder to set the conventions → once the process runs smoothly and you don't want to watch it every day, right-click the workspace and choose Hand to bot…** (only the owner changes and nothing moves: the workspace moves under the bot in the sidebar, and its running AI agents keep running for the bot, with no restart) → attach a long-lived Item and a scheduled automation, and step all the way back to the boss's chair.
 
-**When to chat in the Projects section, and when to hand it to the Bots section?**
-Orca's two-stage best practice: let the notification mechanism decide where you chat.
+![When to chat in the Projects section, and when to hand it to the Bots section? Two cards compare stage 1, exploring in the Projects section where every reply notifies, with stage 2, stepping back to the Bots section where chats are silent and Needs you Items knock; three numbered steps and a closing line follow.](img/figure-07.svg)
+
+*Figure 7, redrawn from the original.*
+
+<details>
+<summary>Text version of figure 7</summary>
+
+**When to chat in the Projects section, and when to hand it to the Bots section?** Orca's two-stage best practice: let the notification mechanism decide where you chat.
 
 | | Stage 1: 0 to 1, exploring and incubating → Projects section | Stage 2: 1 to N, mature, stepping back → Bots section |
 | --- | --- | --- |
@@ -30,7 +36,7 @@ Orca's two-stage best practice: let the notification mechanism decide where you 
 
 Exploring: go to the Projects section for frequent notifications. Mature: hand it to the Bots section to run silently, where Needs you Items knock.
 
-*Figure 7, redrawn from the original.*
+</details>
 
 ## A more satisfying native way to play it: one folder, deep chats in the front, mining in the back, plus native webhooks
 
@@ -53,8 +59,14 @@ If you also want Orca to take real-time pushes from outside systems (GitHub, a f
 - **Fold repeats for one object so they don't flood you**: name the field that identifies the object. While a run for that object is still unfinished, further callbacks for the same object fold into that run instead of starting another, so you never get a pile of duplicate windows.
 - **Keep the key from leaking**: the command line deliberately never prints the full webhook URL with its key. You copy it only with "Copy URL" on the card in the interface, so the key never gets pasted into a chat box by mistake.
 
-**Cheat sheet: Orca's background automations and native webhooks**
-Deep chats by hand in the front, bots working on their own in the back, all running on Orca's native features.
+![Cheat sheet: Orca's background automations and native webhooks. Two cards compare project automations with bot automations, a panel lists the four guardrails of Orca's native webhooks, and a closing line gives the golden rule of sharing one folder on disk.](img/figure-08.svg)
+
+*Figure 8, redrawn from the original.*
+
+<details>
+<summary>Text version of figure 8</summary>
+
+**Cheat sheet: Orca's background automations and native webhooks.** Deep chats by hand in the front, bots working on their own in the back, all running on Orca's native features.
 
 | Project automation (only for the 1% of mechanical housekeeping) | Bot automation (first choice for the 99% of business work) |
 | --- | --- |
@@ -62,7 +74,9 @@ Deep chats by hand in the front, bots working on their own in the back, all runn
 | Rings the bell on every run: it knocks on Activity every day and breaks your thinking | Carries the context on: it can keep running in one dedicated side chat and gets more accurate the more it runs |
 | No long-term memory: fits running unit tests on a pure code repo | Supports fixed schedules, one-time reminders (Once) and event triggers |
 
-| # | Guardrail of Orca's native webhooks | What it does (take outside callbacks without a flood of windows) |
+**The 4 engineering guardrails of Orca's native webhooks** (take outside callbacks without a flood of windows):
+
+| # | Guardrail | What it does |
 | --- | --- | --- |
 | 1 | Condition filters | A call that doesn't match doesn't wake the AI |
 | 2 | Pick fields as needed | Saves context and keeps it from bloating |
@@ -71,7 +85,7 @@ Deep chats by hand in the front, bots working on their own in the back, all runn
 
 The golden rule: share one folder on disk. The bot in the back mines silently and saves to disk; in the front you go into the Projects section whenever you like and work it through by hand.
 
-*Figure 8, redrawn from the original.*
+</details>
 
 ## Try it
 
@@ -140,6 +154,6 @@ orca automations create --bot scout --name "Deploy failed" \
 - The source says rapid callbacks for one object "within a few seconds" are merged into the same round. The English says what the code does: once a field names the object (`subject-from=`), further calls for it fold into its run while that run is unfinished, with no time window (row 23). Figure 8's third guardrail says "repeat calls" for the same reason.
 - The source's parenthesis after "Hand to bot…" says, in a metaphor, that only the household registration changes and nobody moves house. The English says the plain thing: the workspace moves under the bot in the sidebar, no files move, and its agents keep running.
 - The source's sub-heading under this section is a level-2 heading here, because the chapter's title is the only level-1 heading.
-- Figures 7 and 8 are redrawn as tables, with each figure's title and subtitle on the lines above its tables and its closing line below them.
+- Figures 7 and 8 are redrawn as English SVG images (`docs/img/figure-07.svg`, `docs/img/figure-08.svg`), without the originals' illustrations. Each figure's text is repeated in a collapsed text version under its image: its title and subtitle, then its tables, then its closing line.
 - Idioms are rendered by meaning: slapping the table in admiration becomes "I could only applaud," and "the boss's seat" becomes "the boss's chair."
 - The "Try it" section is an addition; it is not in the source.
