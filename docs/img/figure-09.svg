@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Sync × cognitive debt: how to avoid becoming a bystander in the multi-bot era</title>
+  <desc id="d">Two cards compare the two. Sync, during the work, prevents the debt: spend 30 seconds lining up your thinking before a big job; spell out what changes, what doesn’t, and where the bottom line is; understand it on the spot, then let it go, with no homework afterward; when: bots running in parallel, bulk cleanups, architecture changes. Cognitive debt, after the work, pays off the old debt: logging and repair after the AI ran so fast it left you behind; produce a ten-minute plain-language note with diagrams; it only counts as paid off once you retell it or do it yourself; when: the backstop for unfamiliar blind spots in deep water. Three arrows give the lines of defense: 1, before, acceptance criteria set the yardstick; 2, during, the 30-second sync, the core line of defense; 3, after, breaking down the cognitive debt as a backstop. The 3 moments you must stop and sync: a bulk cleanup or an architecture change; a big change to a flow across bots; answering only “OK” for more than 2 rounds in a row. Closing line: hand 100% of the execution to the AI, but keep the map in sync inside your own head, always.</desc>
+  <rect width="1200" height="800" fill="#faf7f0"/>
+
+  <text x="600" y="46" text-anchor="middle" font-size="32" font-weight="800" fill="#1f2328"><tspan x="600">Sync × cognitive debt:</tspan><tspan x="600" dy="38">how to avoid becoming a bystander in the multi-bot era</tspan></text>
+  <line x1="20" y1="104" x2="1180" y2="104" stroke="#1f2328" stroke-width="2"/>
+
+  <!-- Sync card -->
+  <g transform="translate(20 120)">
+    <rect width="570" height="300" rx="8" fill="#fff" stroke="#1f6b4f" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V68H0Z" fill="#1f6b4f"/>
+    <text x="20" y="30" font-size="24" font-weight="700" fill="#fff">Sync</text>
+    <text x="20" y="56" font-size="18" fill="#fff">During the work: prevent the debt</text>
+    <g fill="#1f6b4f"><circle cx="30" cy="92" r="5"/><circle cx="30" cy="146" r="5"/><circle cx="30" cy="200" r="5"/><circle cx="30" cy="254" r="5"/></g>
+    <g font-size="19" fill="#1f2328">
+      <text x="48" y="98"><tspan x="48">Spend 30 seconds lining up your thinking</tspan><tspan x="48" dy="24">before a big job</tspan></text>
+      <text x="48" y="152"><tspan x="48">Spell out what changes, what doesn’t,</tspan><tspan x="48" dy="24">and where the bottom line is</tspan></text>
+      <text x="48" y="206"><tspan x="48">Understand it on the spot, then let it go;</tspan><tspan x="48" dy="24">no homework afterward</tspan></text>
+      <text x="48" y="260"><tspan x="48"><tspan font-weight="700">When:</tspan> bots running in parallel, bulk</tspan><tspan x="48" dy="24">cleanups, architecture changes</tspan></text>
+    </g>
+  </g>
+
+  <!-- Cognitive debt card -->
+  <g transform="translate(610 120)">
+    <rect width="570" height="300" rx="8" fill="#fff" stroke="#b8741a" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V68H0Z" fill="#b8741a"/>
+    <text x="20" y="30" font-size="24" font-weight="700" fill="#fff">Cognitive debt</text>
+    <text x="20" y="56" font-size="18" fill="#fff">After the work: pay off the old debt</text>
+    <g fill="#b8741a"><circle cx="30" cy="92" r="5"/><circle cx="30" cy="146" r="5"/><circle cx="30" cy="200" r="5"/><circle cx="30" cy="254" r="5"/></g>
+    <g font-size="19" fill="#1f2328">
+      <text x="48" y="98"><tspan x="48">Logging and repair after the AI ran so fast</tspan><tspan x="48" dy="24">it left you behind</tspan></text>
+      <text x="48" y="152"><tspan x="48">Produce a ten-minute plain-language note</tspan><tspan x="48" dy="24">with diagrams</tspan></text>
+      <text x="48" y="206"><tspan x="48">It only counts as paid off once you retell</tspan><tspan x="48" dy="24">it or do it yourself</tspan></text>
+      <text x="48" y="260"><tspan x="48"><tspan font-weight="700">When:</tspan> the backstop for unfamiliar blind</tspan><tspan x="48" dy="24">spots in deep water</tspan></text>
+    </g>
+  </g>
+
+  <!-- Three lines of defense -->
+  <path d="M28 436H384L410 486L384 536H28a8 8 0 0 1-8-8V444a8 8 0 0 1 8-8Z" fill="#1f6b4f"/>
+  <path d="M394 436H774L800 486L774 536H394L420 486Z" fill="#1f3f6e"/>
+  <path d="M784 436H1172a8 8 0 0 1 8 8V528a8 8 0 0 1-8 8H784L810 486Z" fill="#b8741a"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="56" cy="486" r="18"/><circle cx="452" cy="486" r="18"/><circle cx="842" cy="486" r="18"/></g>
+  <g font-size="20" font-weight="700" fill="#fff" text-anchor="middle"><text x="56" y="493">1</text><text x="452" y="493">2</text><text x="842" y="493">3</text></g>
+  <g fill="#fff">
+    <text x="86" y="470" font-size="22" font-weight="700">Before</text>
+    <text x="86" y="496" font-size="18"><tspan x="86">Acceptance criteria set</tspan><tspan x="86" dy="22">the yardstick</tspan></text>
+    <text x="482" y="470" font-size="22" font-weight="700">During</text>
+    <text x="482" y="496" font-size="18"><tspan x="482">The 30-second sync</tspan><tspan x="482" dy="22">(the core line of defense)</tspan></text>
+    <text x="872" y="470" font-size="22" font-weight="700">After</text>
+    <text x="872" y="496" font-size="18"><tspan x="872">Breaking down the cognitive</tspan><tspan x="872" dy="22">debt as a backstop</tspan></text>
+  </g>
+
+  <!-- The 3 moments you must stop and sync -->
+  <rect x="20" y="552" width="1160" height="116" rx="12" fill="#e9e4d8"/>
+  <path d="M44 568H276L302 610L276 652H44a8 8 0 0 1-8-8V576a8 8 0 0 1 8-8Z" fill="#a8322d"/>
+  <text x="52" y="604" font-size="20" font-weight="700" fill="#fff"><tspan x="52">The 3 moments you</tspan><tspan x="52" dy="26">must stop and sync</tspan></text>
+  <g fill="#fff" stroke="#b8741a" stroke-width="2.5">
+    <rect x="318" y="568" width="246" height="84" rx="20"/>
+    <rect x="582" y="568" width="226" height="84" rx="20"/>
+    <rect x="826" y="568" width="338" height="84" rx="20"/>
+  </g>
+  <g font-size="18" font-weight="600" fill="#1f2328" text-anchor="middle">
+    <text x="441" y="604"><tspan x="441">A bulk cleanup or an</tspan><tspan x="441" dy="24">architecture change</tspan></text>
+    <text x="695" y="604"><tspan x="695">A big change to a</tspan><tspan x="695" dy="24">flow across bots</tspan></text>
+    <text x="995" y="604"><tspan x="995">Answering only “OK” for</tspan><tspan x="995" dy="24">more than 2 rounds in a row</tspan></text>
+  </g>
+
+  <rect x="20" y="684" width="1160" height="100" rx="8" fill="#1f2328"/>
+  <g font-size="26" font-weight="700" fill="#fff" text-anchor="middle">
+    <text x="600" y="727">Hand 100% of the execution to the AI, but keep the map</text>
+    <text x="600" y="761">in sync inside your own head, always.</text>
+  </g>
+</svg>
