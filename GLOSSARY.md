@@ -12,6 +12,7 @@ Where the author's Chinese differs from the Chinese in Orca's own UI, the Notes 
 | 项目 | project | orca | `src/renderer/src/i18n/locales/en.json:33603` | A folder registered in Orca. The author also writes 项目文件夹 (project folder). |
 | Repo | project folder | orca | `src/renderer/src/i18n/locales/en.json:33603` | The author's English label in figure 3 for a registered folder. Orca calls it a project. |
 | 侧边栏 | sidebar | orca | `docs/site/content/docs/bots/index.mdx:23` | Means the left sidebar unless the source says otherwise. |
+| 筛选面板 | filter menu | orca | `docs/site/content/docs/agents/hibernation.mdx:44` `src/renderer/src/i18n/locales/en.json:9260` | The sidebar's menu of view options, such as "Hide sleeping"; its filter section is headed "Filters" (Orca's Chinese UI says 筛选条件). |
 | 右侧栏 | right sidebar | orca | `docs/site/content/docs/agents/session-history.mdx:12` | |
 | 顶栏 | tab bar | orca | `src/renderer/src/i18n/locales/en.json:22959` | The strip of tabs along the top of a workspace. |
 | 标签 | tab | orca | `docs/site/content/docs/model/tabs-panes-splits.mdx:2` | Also 标签页. |
@@ -39,6 +40,7 @@ Where the author's Chinese differs from the Chinese in Orca's own UI, the Notes 
 | 父子工作树 | parent and child worktrees | orca | `src/renderer/src/i18n/locales/en.json:9481` `docs/site/content/docs/model/worktrees.mdx:126` | |
 | 工作区 | workspace | orca | `src/renderer/src/i18n/locales/en.json:286` `docs/site/content/docs/bots/index.mdx:48` | |
 | 工作区板 | Workspace board | orca | `src/renderer/src/i18n/locales/en.json:9255` | |
+| 状态标签 | workspace status | orca | `src/renderer/src/i18n/locales/en.json:9472` `src/renderer/src/i18n/locales/en.json:10284-10287` | A workspace's status, set with "Move to Status" (移至状态 in Orca's Chinese UI) or by dragging its card on the Workspace board: Todo, In progress, In review, Done. Not the same as an Item's status. |
 | 项目组 | Project Group | orca | `src/renderer/src/i18n/locales/en.json:9494` | |
 | 活动 | Activity | orca | `src/renderer/src/i18n/locales/en.json:35131` | The author's 活动栏, 提醒栏 and 活动铃铛 all mean Activity. |
 | 休眠 | sleep | orca | `src/renderer/src/i18n/locales/en.json:10229` `docs/site/content/docs/agents/hibernation.mdx:2` | Orca's docs also call idle-agent sleep "hibernation". |
