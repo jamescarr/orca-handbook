@@ -6,6 +6,7 @@ A TARGET is a two-digit chapter number or "glossary". No target checks everythin
 References to Orca's source are resolved in the checkout that scripts/orca-src.sh prints,
 or in $ORCA_SRC when that is set.
 """
+import json
 import os
 import re
 import subprocess
@@ -20,8 +21,10 @@ GLOSSARY = os.path.join(ROOT, "GLOSSARY.md")
 CHINESE = re.compile("[\u3400-\u9fff\uf900-\ufaff]")
 REF = re.compile(r"`((?:src|docs/site/content|skills)/[^`:\s]+):(\d+)(?:-(\d+))?`")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-CAPTION = re.compile(r"\*Figure (\d+), redrawn from the original\.\*")
-FIGURE_IMAGE = re.compile(r"!\[[^\]]+\]\(img/figure-(\d+)\.svg\)")
+FIGURES = os.path.join(ROOT, "figures")
+CAPTION = re.compile(r"\*Figure (\d+), (translated|redrawn) from the original\.\*")
+FIGURE_IMAGE = re.compile(r"!\[[^\]]+\]\(img/figure-(\d+)\.(jpg|svg)\)")
+CAPTION_IMAGE = {"translated": "jpg", "redrawn": "svg"}
 NO_CLAIMS = "No claims about Orca's behavior in this section."
 VERDICTS = ("confirmed", "corrected", "not in code")
 CLAIM_HEADER = ["#", "Claim", "Verdict", "Evidence"]
@@ -124,6 +127,37 @@ def resolve_references(lines, problems):
     return len(refs)
 
 
+def spec_problems(path):
+    """Why figures/figure-NN.json cannot rebuild its translated image cleanly, or an empty list."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            spec = json.load(f)
+    except (OSError, UnicodeDecodeError, ValueError) as err:
+        return [f"not a readable spec ({err})"]
+    problems = []
+    for key in ("source", "sha256", "width", "height", "lines"):
+        if key not in spec:
+            problems.append(f'spec has no "{key}"')
+    for n, line in enumerate(spec.get("lines", []), 1):
+        if not isinstance(line, dict):
+            problems.append(f"spec line {n}: not an object")
+            continue
+        if "fill" in line and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(line["fill"])):
+            problems.append(f"spec line {n}: fill must be #rrggbb")
+        box = line.get("box")
+        if not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, int) for v in box)):
+            problems.append(f"spec line {n}: box must be four integers [x, y, w, h]")
+        text = line.get("text", "")
+        if line.get("keep"):
+            if CHINESE.search(line.get("zh", "")):
+                problems.append(f"spec line {n}: keep leaves Chinese text in the image")
+        elif not text:
+            problems.append(f"spec line {n}: no English text and not keep")
+        elif CHINESE.search(text):
+            problems.append(f"spec line {n}: Chinese text in the English")
+    return problems
+
+
 def svg_problems(path):
     """Why a figure SVG is unusable on GitHub or still carries Chinese, or an empty list."""
     try:
@@ -222,9 +256,12 @@ def check_chapter(name):
     for i, line in enumerate(shown):
         caption = CAPTION.fullmatch(line.strip())
         if caption:
+            number, kind = int(caption.group(1)), caption.group(2)
             image = FIGURE_IMAGE.fullmatch(shown[i - 1].strip()) if i else None
-            if not image or int(image.group(1)) != int(caption.group(1)):
-                problems.append(f"figure {caption.group(1)}: caption is not directly under img/figure-NN.svg")
+            if not image or int(image.group(1)) != number or image.group(2) != CAPTION_IMAGE[kind]:
+                problems.append(
+                    f"figure {number}: the {kind} caption is not directly under img/figure-{number:02d}.{CAPTION_IMAGE[kind]}"
+                )
 
     for line in prose_text:
         for m in LINK.finditer(line):
@@ -237,6 +274,14 @@ def check_chapter(name):
                 if full.endswith(".svg") and os.path.isfile(full):
                     for why in svg_problems(full):
                         problems.append(f"figure {target_path}: {why}")
+                figure = re.fullmatch(r"figure-(\d+)\.jpg", os.path.basename(full))
+                if figure and os.path.isfile(full):
+                    spec = os.path.join(FIGURES, f"figure-{figure.group(1)}.json")
+                    if not os.path.isfile(spec):
+                        problems.append(f"figure {target_path}: no figures/figure-{figure.group(1)}.json to rebuild it from")
+                    else:
+                        for why in spec_problems(spec):
+                            problems.append(f"figure {target_path}: {why}")
                 continue
             sibling = os.path.dirname(full) == os.path.normpath(DOCS) and full.endswith(".md")
             if sibling and os.path.isfile(os.path.join(SOURCE, os.path.basename(full))):

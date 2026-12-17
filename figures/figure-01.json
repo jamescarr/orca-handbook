@@ -1,0 +1,27 @@
+{
+"source": "https://pbs.twimg.com/media/HZp_x-zaUAA_Ge_?format=jpg&name=large",
+"sha256": "af751fb68659dbe52db560b5e3fe99e173c0621d66fcefbb2e240cee436f10fa",
+"width": 1536, "height": 1024,
+"lines": [
+{"zh": "Orca 零基础3分钟上手速查卡", "box": [187, 15, 1169, 89], "text": "Orca from zero: a 3-minute cheat sheet", "align": "center", "weight": 800, "size": 66, "maxw": 1300},
+{"zh": "它不是新大模型，而是装在电脑上的「多 AI 工作台」", "box": [203, 117, 1122, 63], "text": "Not a new large language model: a “multi-AI workbench” on your computer", "align": "center", "weight": 500, "size": 36, "maxw": 1300, "maxh": 50},
+{"zh": "1. 左侧上下两区怎么看", "box": [37, 242, 504, 56], "text": "1. Reading the left sidebar", "weight": 700, "size": 40, "maxw": 700, "group": "head"},
+{"zh": "2. 主聊天 vS副聊天", "box": [803, 242, 426, 56], "text": "2. Home Chat vs. side chat", "weight": 700, "size": 40, "maxw": 700, "group": "head"},
+{"zh": "• 上面 Bots区：固定岗位的 AI员工", "box": [254, 339, 484, 36], "text": "Top: Bots, AI employees in fixed roles", "size": 27, "maxw": 488, "group": "b"},
+{"zh": "• 主聊天：总收件箱，随手交办杂事", "box": [1015, 339, 488, 45], "text": "Home Chat: the main inbox for odd jobs", "size": 27, "maxw": 490, "group": "b"},
+{"zh": "Bots", "box": [113, 374, 75, 27], "text": "Bots", "align": "center", "weight": 700, "size": 22, "maxw": 80},
+{"zh": "• 下面项目区：硬盘里的项目文件夹", "box": [253, 396, 488, 45], "text": "Bottom: Projects, folders on your disk", "size": 27, "maxw": 488, "group": "b"},
+{"zh": "• 副聊天：一件事一间专属会议室", "box": [1020, 397, 455, 36], "text": "Side chat: one meeting room per matter", "size": 27, "maxw": 488, "group": "b"},
+{"zh": "项目", "box": [107, 455, 71, 31], "text": "Projects", "align": "center", "weight": 700, "size": 18, "maxw": 76, "dx": 6},
+{"zh": "• 登记路径不搬家，文件原地不动", "box": [248, 456, 470, 43], "text": "Registering a path moves nothing", "size": 27, "maxw": 488, "group": "b"},
+{"zh": "•共享经理记忆，但上下文绝不串台", "box": [1015, 453, 488, 45], "text": "Shared memory; context never crosses", "size": 27, "maxw": 490, "group": "b"},
+{"zh": "3. 同项目多开与关窗真相", "box": [37, 577, 535, 56], "text": "3. Several chats, and closing a tab", "weight": 700, "size": 40, "maxw": 700, "group": "head"},
+{"zh": "4.月牙休眠与随时唤醒", "box": [805, 577, 486, 51], "text": "4. Idle chats and the crescent moon", "weight": 700, "size": 40, "maxw": 700, "group": "head"},
+{"zh": "• 顶栏 ⌘⌥T 横向加标签，⌘D 分屏", "box": [254, 673, 479, 40], "text": "⌘⌥T adds a tab; ⌘D splits the pane", "size": 27, "maxw": 488, "group": "b"},
+{"zh": "• 暂时不动的窗口自动挂「月牙」", "box": [1031, 673, 441, 38], "text": "An idle chat’s agent stops; the chat stays", "size": 27, "maxw": 490, "group": "b"},
+{"zh": "• 不把左侧栏撑成几十行长列表", "box": [253, 729, 424, 44], "text": "Keep the left sidebar short, not a long list", "size": 27, "maxw": 488, "group": "b"},
+{"zh": "• 释放内存不卡机，文件聊天全保留", "box": [1027, 731, 477, 44], "text": "A sleeping workspace shows the moon", "size": 27, "maxw": 490, "group": "b"},
+{"zh": "• 按 ⌘W 关窗只收抽屉，记录全不丢", "box": [252, 791, 486, 40], "text": "⌘W only shelves the tab; nothing is lost", "size": 27, "maxw": 488, "group": "b"},
+{"zh": "• 需要时点一下立刻秒醒接着干", "box": [1027, 789, 426, 38], "text": "Memory is freed; a message wakes it", "size": 27, "maxw": 490, "group": "b"},
+{"zh": "入门一句话：连好引擎+登记文件夹，先在下面项目区开聊，熟了再交上面 Bot管", "box": [46, 921, 1444, 54], "text": "In one sentence: connect your agents and register a folder. Chat in Projects first, then hand the work to a bot above once it feels familiar.", "align": "center", "weight": 700, "size": 32, "maxw": 1400, "maxh": 80}
+]}
