@@ -10,7 +10,7 @@
 
 *Figure 0, redrawn from the original.*
 
-> **What this article is**: I spent two days getting to the bottom of Orca and came away with 37 field notes, 100,000 Chinese characters in all. This is those notes pressed into a single field card. It skips the scattered buttons and explains only Orca's core underlying mechanisms and how to work with it, so you can avoid the pitfalls and use it properly from the start.
+> **What this article is**: I spent two days getting to the bottom of Orca and came away with 37 field notes, 100,000 characters in all. This is those notes pressed into a single field card. It skips the scattered buttons and explains only Orca's core underlying mechanisms and how to work with it, so you can avoid the pitfalls and use it properly from the start.
 
 **After reading this, you walk away with 4 things:**
 
@@ -24,12 +24,12 @@
 | # | Claim | Verdict | Evidence |
 | --- | --- | --- | --- |
 | 1 | Orca has bots. | confirmed | `docs/site/content/docs/bots/index.mdx:13` |
-| 2 | A project in Orca is a folder on disk that you add to it (the "project folder"). | confirmed | `docs/site/content/docs/model/orca-yaml.mdx:63` `docs/site/content/docs/model/multi-repo-projects.mdx:12` |
+| 2 | A project in Orca is a folder on disk that you add to it (the "project folder"). | confirmed | `docs/site/content/docs/model/multi-repo-projects.mdx:12` `src/renderer/src/i18n/locales/en.json:9203` |
 | 3 | A bot has side chats besides its Home Chat. | confirmed | `src/renderer/src/i18n/locales/en.json:33484` `src/renderer/src/i18n/locales/en.json:33485` |
 | 4 | A bot keeps Items. | confirmed | `src/renderer/src/i18n/locales/en.json:33580` `docs/site/content/docs/bots/index.mdx:60` |
 | 5 | A bot hands work to workers. | confirmed | `docs/site/content/docs/bots/index.mdx:48` |
 | 6 | Orca has automations, which run without you starting them by hand, and a bot can have its own. | confirmed | `docs/site/content/docs/cli/automations.mdx:6` `docs/site/content/docs/bots/index.mdx:13` |
-| 7 | When a bot needs a decision from you, the request waits under Needs you until you answer, and Activity lists bot Items that are in Needs you. | confirmed | `docs/site/content/docs/bots/index.mdx:60` `docs/site/content/docs/activity.mdx:16` |
+| 7 | Bots knock only when it matters: when a bot needs a decision from you, the request waits under Needs you until you answer, and Activity lists bot Items that are in Needs you. | confirmed | `docs/site/content/docs/bots/index.mdx:60` `docs/site/content/docs/activity.mdx:16` |
 
 The cover figure's text states nothing about what Orca is or does: it holds the article's title and the author's own counts (37 field notes, 100,000 characters).
 
