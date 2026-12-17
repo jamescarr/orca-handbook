@@ -20,6 +20,8 @@ GLOSSARY = os.path.join(ROOT, "GLOSSARY.md")
 CHINESE = re.compile("[\u3400-\u9fff\uf900-\ufaff]")
 REF = re.compile(r"`((?:src|docs/site/content|skills)/[^`:\s]+):(\d+)(?:-(\d+))?`")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+CAPTION = re.compile(r"\*Figure (\d+), redrawn from the original\.\*")
+FIGURE_IMAGE = re.compile(r"!\[[^\]]+\]\(img/figure-(\d+)\.svg\)")
 NO_CLAIMS = "No claims about Orca's behavior in this section."
 VERDICTS = ("confirmed", "corrected", "not in code")
 CLAIM_HEADER = ["#", "Claim", "Verdict", "Evidence"]
@@ -215,6 +217,14 @@ def check_chapter(name):
             problems.append("corrected rows but no changes listed")
 
     refs = resolve_references(prose_text, problems)
+
+    shown = [line for line in prose_text if line.strip()]
+    for i, line in enumerate(shown):
+        caption = CAPTION.fullmatch(line.strip())
+        if caption:
+            image = FIGURE_IMAGE.fullmatch(shown[i - 1].strip()) if i else None
+            if not image or int(image.group(1)) != int(caption.group(1)):
+                problems.append(f"figure {caption.group(1)}: caption is not directly under img/figure-NN.svg")
 
     for line in prose_text:
         for m in LINK.finditer(line):
