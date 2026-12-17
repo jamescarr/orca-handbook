@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">The real value of wrestling with tools: the paradigm shift from T3 Code to Orca</title>
+  <desc id="d">Tools will keep changing, but the architecture paradigms, implementation ideas and interaction mindset you absorb keep compounding. Two cards compare the stages. T3 Code stage, solo collaboration at its limit: in sync, about 10+ core streams of work in parallel; ceiling, 60 to 70 chats open at once, for months on end; exposed bottleneck, chats laid flat in the sidebar, more than a human brain can scroll through. Orca stage, a geek's multi-bot control tower: collaboration upgrade, several bots, each in its own role, working together, with chats kept separate from Items; breakthrough, 100+ concurrent chats and 100+ automations; core secret, quiet and self-governing most of the time, and when a bot needs a decision, it knocks through Needs you. Three lessons follow: 1, master the framework's paradigm, seeing how roles and tasks are split into layers; 2, absorb the implementation ideas: isolation, sleep, CLI orchestration; 3, internalize the interaction mindset: quiet out the noise, knock when needed. Closing line: tools change from one generation to the next, but paradigms keep compounding: break through the old ceiling yourself, then fit hundreds of concurrent jobs into the control tower.</desc>
+  <rect width="1200" height="800" fill="#faf7f0"/>
+
+  <text x="600" y="50" text-anchor="middle" font-size="38" font-weight="800" fill="#1f2328"><tspan x="600">The real value of wrestling with tools:</tspan><tspan x="600" dy="44">the paradigm shift from T3 Code to Orca</tspan></text>
+  <text x="600" y="126" text-anchor="middle" font-size="20" fill="#1f2328"><tspan x="600">Tools will keep changing, but the architecture paradigms, implementation ideas</tspan><tspan x="600" dy="25">and interaction mindset you absorb keep compounding.</tspan></text>
+  <line x1="20" y1="166" x2="1180" y2="166" stroke="#1f2328" stroke-width="2"/>
+
+  <!-- T3 Code stage -->
+  <g transform="translate(20 180)">
+    <rect width="570" height="312" rx="8" fill="#fff" stroke="#1f3f6e" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V68H0Z" fill="#1f3f6e"/>
+    <text x="20" y="30" font-size="24" font-weight="700" fill="#fff">T3 Code stage</text>
+    <text x="20" y="56" font-size="18" fill="#fff">Solo collaboration at its limit</text>
+    <g stroke="#d0d7de" stroke-width="1"><line x1="20" y1="152" x2="550" y2="152"/><line x1="20" y1="230" x2="550" y2="230"/></g>
+    <g fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(50 113)">
+        <path d="M-22-10L0-20L22-10L0 0Z"/>
+        <path d="M-22 0L0 10L22 0"/>
+        <path d="M-22 10L0 20L22 10"/>
+      </g>
+      <g transform="translate(50 191)">
+        <path d="M-20-20H4a6 6 0 0 1 6 6V0a6 6 0 0 1-6 6H-8L-16 13V6H-20a6 6 0 0 1-6-6V-14a6 6 0 0 1 6-6Z"/>
+        <path d="M-2-6H20a6 6 0 0 1 6 6V12a6 6 0 0 1-6 6H18V24L10 18H-2a6 6 0 0 1-6-6V0a6 6 0 0 1 6-6Z" fill="#fff"/>
+      </g>
+      <g transform="translate(50 269)">
+        <path d="M0-22L24 19H-24Z"/>
+        <line x1="0" y1="-8" x2="0" y2="5"/>
+      </g>
+    </g>
+    <g fill="#1f2328"><circle cx="43" cy="197" r="2.5"/><circle cx="51" cy="197" r="2.5"/><circle cx="59" cy="197" r="2.5"/><circle cx="50" cy="281" r="2.5"/></g>
+    <g font-size="18" fill="#1f2328">
+      <text x="104" y="108"><tspan font-weight="700">In sync:</tspan> about 10+ core streams<tspan x="104" dy="23">of work in parallel</tspan></text>
+      <text x="104" y="186"><tspan font-weight="700">Ceiling:</tspan> 60 to 70 chats open at<tspan x="104" dy="23">once, for months on end</tspan></text>
+      <text x="104" y="252"><tspan font-weight="700">Exposed bottleneck:</tspan> chats laid flat in<tspan x="104" dy="23">the sidebar, more than a human brain</tspan><tspan x="104" dy="23">can scroll through</tspan></text>
+    </g>
+  </g>
+
+  <!-- Orca stage -->
+  <g transform="translate(610 180)">
+    <rect width="570" height="312" rx="8" fill="#fff" stroke="#b8741a" stroke-width="2"/>
+    <path d="M0 8a8 8 0 0 1 8-8H562a8 8 0 0 1 8 8V68H0Z" fill="#b8741a"/>
+    <text x="20" y="30" font-size="24" font-weight="700" fill="#fff">Orca stage</text>
+    <text x="20" y="56" font-size="18" fill="#fff">A geek’s multi-bot control tower</text>
+    <g stroke="#d0d7de" stroke-width="1"><line x1="20" y1="152" x2="550" y2="152"/><line x1="20" y1="230" x2="550" y2="230"/></g>
+    <g fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(50 113)">
+        <circle cx="0" cy="-15" r="6"/>
+        <path d="M0-9V-2M-18-2H18M-18-2V6M0-2V6M18-2V6"/>
+        <circle cx="-18" cy="12" r="6"/><circle cx="0" cy="12" r="6"/><circle cx="18" cy="12" r="6"/>
+      </g>
+      <g transform="translate(50 191)">
+        <path d="M20-20C6-18-6-8-10 4L-4 10C8 6 18-6 20-20Z"/>
+        <circle cx="6" cy="-6" r="4"/>
+        <path d="M-10 4L-18 2L-12-6M-4 10L-2 18L6 12"/>
+        <path d="M-14 12L-22 20M-8 18L-14 24"/>
+      </g>
+      <g transform="translate(50 269)">
+        <path d="M-16 8V-2a16 16 0 0 1 32 0V8l5 7H-21Z"/>
+        <path d="M-5 19a5 5 0 0 0 10 0"/>
+        <path d="M0-18V-22"/>
+        <path d="M-7 0l5 5l9-10"/>
+      </g>
+    </g>
+    <g font-size="18" fill="#1f2328">
+      <text x="104" y="96"><tspan font-weight="700">Collaboration upgrade:</tspan> several bots,<tspan x="104" dy="23">each in its own role, working together,</tspan><tspan x="104" dy="23">with chats kept separate from Items</tspan></text>
+      <text x="104" y="186"><tspan font-weight="700">Breakthrough:</tspan> 100+ concurrent chats<tspan x="104" dy="23">and 100+ automations</tspan></text>
+      <text x="104" y="252"><tspan font-weight="700">Core secret:</tspan> quiet and self-governing<tspan x="104" dy="23">most of the time; when a bot needs a</tspan><tspan x="104" dy="23">decision, it knocks through Needs you</tspan></text>
+    </g>
+  </g>
+
+  <!-- Lessons -->
+  <rect x="20" y="508" width="1160" height="156" rx="12" fill="#e9e4d8"/>
+  <g transform="translate(40 524)">
+    <rect width="352" height="124" rx="8" fill="#fff" stroke="#1f6b4f" stroke-width="2"/>
+    <circle cx="38" cy="44" r="20" fill="#1f6b4f"/>
+    <text x="38" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+    <text x="70" y="32" font-size="20" font-weight="700" fill="#1f6b4f"><tspan x="70">Master the</tspan><tspan x="70" dy="24">framework’s paradigm</tspan></text>
+    <text x="70" y="84" font-size="17" fill="#1f2328"><tspan x="70">See how roles and tasks</tspan><tspan x="70" dy="22">are split into layers</tspan></text>
+  </g>
+  <g transform="translate(424 524)">
+    <rect width="352" height="124" rx="8" fill="#fff" stroke="#1f6b4f" stroke-width="2"/>
+    <circle cx="38" cy="44" r="20" fill="#1f6b4f"/>
+    <text x="38" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">2</text>
+    <text x="70" y="32" font-size="20" font-weight="700" fill="#1f6b4f"><tspan x="70">Absorb the</tspan><tspan x="70" dy="24">implementation ideas</tspan></text>
+    <text x="70" y="84" font-size="17" fill="#1f2328"><tspan x="70">Isolation, sleep,</tspan><tspan x="70" dy="22">CLI orchestration</tspan></text>
+  </g>
+  <g transform="translate(808 524)">
+    <rect width="352" height="124" rx="8" fill="#fff" stroke="#1f6b4f" stroke-width="2"/>
+    <circle cx="38" cy="44" r="20" fill="#1f6b4f"/>
+    <text x="38" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">3</text>
+    <text x="70" y="32" font-size="20" font-weight="700" fill="#1f6b4f"><tspan x="70">Internalize the</tspan><tspan x="70" dy="24">interaction mindset</tspan></text>
+    <text x="70" y="84" font-size="17" fill="#1f2328"><tspan x="70">Quiet out the noise;</tspan><tspan x="70" dy="22">knock when needed</tspan></text>
+  </g>
+  <g fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M398 586H418M411 579L418 586L411 593"/>
+    <path d="M782 586H802M795 579L802 586L795 593"/>
+  </g>
+
+  <rect x="20" y="680" width="1160" height="104" rx="8" fill="#1f2328"/>
+  <g font-size="22" font-weight="700" fill="#fff" text-anchor="middle">
+    <text x="600" y="713">Tools change from one generation to the next, but paradigms keep compounding:</text>
+    <text x="600" y="741">break through the old ceiling yourself, then fit hundreds of concurrent jobs</text>
+    <text x="600" y="769">into the control tower.</text>
+  </g>
+</svg>
