@@ -1,0 +1,23 @@
+{
+"source": "https://pbs.twimg.com/media/HZqASfwaUAAfQkc?format=jpg&name=large",
+"sha256": "3c701c9d8e06fdea1f099d4d09cb615dd94b8e858bde2e6ed05a50768616b29c",
+"width": 1536, "height": 1024,
+"lines": [
+{"zh": "折腾工具的真正价值：从 T3 Code 到 Orca 范式跃迁", "box": [80, 35, 1379, 64], "text": "The real value of wrestling with tools:\nthe paradigm shift from T3 Code to Orca", "align": "center", "weight": 800, "size": 44, "maxw": 1400, "maxh": 106, "dy": -6},
+{"zh": "工具会迭代，但你吃透的架构范式、实现思路与交互心法永远复利", "box": [158, 115, 1218, 54], "text": "Tools will keep changing, but the architecture paradigms, implementation ideas and interaction mindset you absorb keep compounding", "align": "center", "weight": 500, "size": 28, "maxw": 1440, "maxh": 40, "dy": 6},
+{"zh": "T3 Code 阶段：单兵协作极致", "box": [107, 223, 578, 45], "text": "T3 Code stage: solo collaboration at its limit", "align": "center", "weight": 700, "size": 36, "maxw": 650, "group": "head", "dx": -9},
+{"zh": "Orca 阶段：极客多 Bot 指挥塔", "box": [852, 222, 602, 45], "text": "Orca stage: a geek’s multi-bot control tower", "align": "center", "weight": 700, "size": 36, "maxw": 650, "group": "head", "dx": -3},
+{"zh": "同步推进：约 10+ 项核心并行工作", "box": [142, 319, 497, 38], "text": "In sync: about 10+ core streams of work in parallel", "size": 27, "maxw": 596, "maxh": 72, "group": "row"},
+{"zh": "协作升级：多 Bot 分岗联动 + 聊天与工单分离", "box": [896, 319, 614, 38], "text": "Upgrade: several bots, each in its own role,\nworking together; chats separate from Items", "size": 27, "maxw": 610, "maxh": 72, "group": "row"},
+{"zh": "并发上限：长期同时聊 60–70 个对话见顶", "box": [142, 428, 594, 44], "text": "Ceiling: 60 to 70 chats open at once,\nfor months on end", "size": 27, "maxw": 596, "maxh": 72, "group": "row"},
+{"zh": "并发突破：100+ 同步对话 × 100+ 自动化任务", "box": [896, 428, 612, 44], "text": "Breakthrough: 100+ concurrent chats\nand 100+ automations", "size": 27, "maxw": 610, "maxh": 72, "group": "row"},
+{"zh": "暴露瓶颈：对话平铺侧边栏，人脑翻不过来", "box": [142, 539, 594, 42], "text": "Exposed bottleneck: chats laid flat in the sidebar,\nmore than a human brain can scroll through", "size": 27, "maxw": 596, "maxh": 72, "group": "row"},
+{"zh": "核心秘诀：平时静默自治，只靠 Needs you 敲门", "box": [896, 539, 612, 40], "text": "Core secret: mostly quiet and self-governing;\na bot that needs a decision knocks through Needs you", "size": 27, "maxw": 610, "maxh": 72, "group": "row"},
+{"zh": "吃透框架范式", "box": [165, 708, 260, 54], "text": "Master the\nframework’s paradigm", "weight": 800, "size": 26, "maxw": 300, "maxh": 64, "group": "step"},
+{"zh": "吸收实现思路", "box": [680, 708, 263, 54], "text": "Absorb the\nimplementation ideas", "weight": 800, "size": 26, "maxw": 290, "maxh": 64, "group": "step"},
+{"zh": "内化交互心法", "box": [1190, 711, 257, 51], "text": "Internalize the\ninteraction mindset", "weight": 800, "size": 26, "maxw": 290, "maxh": 64, "group": "step"},
+{"zh": "看懂角色与任务怎么拆层", "box": [75, 778, 379, 38], "text": "See how roles and tasks are split into layers", "align": "center", "weight": 500, "size": 24, "maxw": 410, "maxh": 34, "group": "stepd"},
+{"zh": "隔离 / 休眠 / CLI 编排", "box": [613, 778, 332, 40], "text": "Isolation, sleep, CLI orchestration", "align": "center", "weight": 500, "size": 24, "maxw": 380, "maxh": 34, "group": "stepd"},
+{"zh": "静默降噪与按需敲门", "box": [1127, 778, 319, 38], "text": "Quiet out the noise; knock when needed", "align": "center", "weight": 500, "size": 24, "maxw": 390, "maxh": 34, "group": "stepd"},
+{"zh": "工具会换代，范式永复利：亲手撞穿旧天花板，再把上百并发装进指挥塔", "box": [64, 919, 1410, 60], "text": "Tools change, but paradigms keep compounding: break through the old ceiling yourself,\nthen fit hundreds of concurrent jobs into the control tower.", "align": "center", "weight": 700, "size": 32, "maxw": 1420, "maxh": 80}
+]}
