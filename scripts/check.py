@@ -133,8 +133,11 @@ def svg_problems(path):
     problems = []
     if root.tag != "{http://www.w3.org/2000/svg}svg":
         problems.append("root element is not <svg> in the SVG namespace")
-    if not re.fullmatch(r"0 0 \d+ \d+", root.get("viewBox", "")):
-        problems.append('missing viewBox="0 0 W H"')
+    box = re.fullmatch(r"0 0 (\d+) (\d+)", root.get("viewBox", ""))
+    if not box:
+        problems.append('viewBox must be integers "0 0 W H" separated by single spaces')
+    elif (root.get("width"), root.get("height")) != box.groups():
+        problems.append("width and height must equal the viewBox width and height")
     for n, line in enumerate(text.split("\n"), 1):
         if CHINESE.search(line):
             problems.append(f"Chinese text at line {n}")
