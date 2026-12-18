@@ -7,34 +7,23 @@ English edition of one Chinese article about Orca (the multi-agent workbench, ht
 - `source/zh/NN-slug.md`: the Chinese original, one file per section. Never edit these.
 - `docs/NN-slug.md`: the English chapter for the source file of the same name.
 - `docs/img/figure-NN.jpg`: the original figure with its Chinese text replaced in place by English (NN = the figure number, two digits).
-- `docs/img/figure-NN.svg`: the same figure redrawn in English as an SVG.
 - `figures/figure-NN.json`: what builds `figure-NN.jpg`: the original's URL and hash, and each line of Chinese text with its box and its English.
 - `GLOSSARY.md`: the English for every Orca term and recurring coinage. Use it; never pick a second rendering.
 - `ORCA_VERSION`: the Orca tag every chapter is verified against.
 - `scripts/orca-src.sh`: prints the path of a read-only checkout of Orca at that tag (clones it on first use into `~/.cache/orca-handbook`).
 - `scripts/check.py`: the check CI runs.
-- `scripts/render-figure.sh`: renders a figure SVG to a PNG with headless Chrome so you can look at it.
 - `scripts/ocr-figure.sh`, `scripts/translate-figure.sh`: start and build a translated figure image (see "Translating a figure").
 
 ## Writing a chapter
 
 1. Read the source file, `GLOSSARY.md`, and README.md's chapter table. The chapter's H1 is its title in that table.
 2. Translate the whole section into plain, direct American English. Keep the author's first person, the order of ideas, the headings, the lists and the bold lead-ins. Translate meaning, not word order; when an idiom has no English equivalent, say the plain thing it means. Add nothing the source does not say, outside the three sections named in "Chapter format".
-3. Figures: the source file gives each figure's URL and a transcription of its text. Show every figure three ways: the original image with its text translated in place (see "Translating a figure"), a redraw as an SVG (see "Drawing a figure"), and its text as a collapsed text version:
+3. Figures: the source file gives each figure's URL and a transcription of its text. Show every figure two ways: the original image with its text translated in place (see "Translating a figure"), and its text as a collapsed text version:
 
    ````markdown
    ![<alt text: what the figure shows, in a sentence or two>](img/figure-NN.jpg)
 
    *Figure N, translated from the original.*
-
-   <details>
-   <summary>Redrawn version of figure N</summary>
-
-   ![<the same alt text>](img/figure-NN.svg)
-
-   *Figure N, redrawn from the original.*
-
-   </details>
 
    <details>
    <summary>Text version of figure N</summary>
@@ -44,7 +33,7 @@ English edition of one Chinese article about Orca (the multi-agent workbench, ht
    </details>
    ````
 
-   Commit no other raster images: not the original, not a screenshot. Skip a figure whose text only repeats the body, and say so under "Changes from the source".
+   Commit no other images: not the original, not a screenshot, not a redraw. Skip a figure whose text only repeats the body, and say so under "Changes from the source".
 4. Verify as described below, then correct the English wherever Orca's code disagrees with the source.
 5. End the chapter with `## Verified against Orca` and `## Changes from the source`, in that order.
 
@@ -58,19 +47,7 @@ The original images are the author's. The translated copy keeps the artwork and 
 4. A bullet's box includes its dot: move the box's `x` right by the dot's width so the dot stays, and shrink `w` to match.
 5. `scripts/translate-figure.sh NN` downloads the original into `~/.cache/orca-handbook/originals` (checked against `sha256`), builds `docs/img/figure-NN.jpg`, and prints each line's font size. It exits 2 and marks a line `OVERFLOW` when the text does not fit, and `UNTRANSLATED` when a line has no `text`.
 6. Read the JPG. No Chinese left, no text clipped or running over the artwork, no smudge where a line was erased, sizes even within a list, and nothing in the image that the chapter contradicts. Fix the spec and build again until it is clean.
-7. `python3 scripts/check.py NN` rejects a spec with Chinese in an English `text`, a line with no English that is not `keep`, a `keep` on a Chinese line, or a JPG with no spec. It cannot see the image; the read in step 6 is how you check that.
-
-## Drawing a figure
-
-Start from `docs/img/figure-01.svg`: copy its palette, type, card structure and footer banner.
-
-- Content: the figure as this chapter now says it, not as the original printed it. Where Orca's code disagrees with something in the figure, the SVG says what the code says, and the text version and "Changes from the source" agree with it.
-- Canvas: `viewBox="0 0 1200 H"` on the root element, with H chosen to match the original's proportions, and `width`/`height` equal to the viewBox. Paint a full-size background rectangle (`#faf7f0`) first, so the figure reads on GitHub's dark theme too.
-- Type: the font stack of `figure-01.svg` on the root element, no font files. 16 px is the smallest text. Break lines by hand with `<tspan x=… dy=…>` and leave about 10% of each line's width free, since fonts differ between machines.
-- Illustrations (mascots, scenes) are not reproduced. Use simple line icons, number badges or plain shapes drawn in SVG. Never embed a raster, and use no `<image>`, `<foreignObject>`, `<script>` or external `href`.
-- Accessibility: `role="img"` on the root, with a `<title>` and a `<desc>` that say what the figure says.
-- Look at it: run `scripts/render-figure.sh docs/img/figure-NN.svg` and read the PNG it prints. Nothing may be clipped, overlap or leave the canvas, and every line must read at 1200 px wide. Fix and render again until it is clean.
-- `python3 scripts/check.py NN` rejects an SVG that is not well-formed, has no `viewBox`, has `width`/`height` that differ from it, contains Chinese or uses a forbidden element. It also rejects a `*Figure N, redrawn from the original.*` caption that is not directly under `![…](img/figure-NN.svg)` with the same N. It cannot see layout; the render is how you check that.
+7. `python3 scripts/check.py NN` rejects a spec with Chinese in an English `text`, a line with no English that is not `keep`, a `keep` on a Chinese line, or a JPG with no spec. It also rejects a `*Figure N, translated from the original.*` caption that is not directly under `![…](img/figure-NN.jpg)` with the same N. It cannot see the image; the read in step 6 is how you check that.
 
 ## Verifying against Orca
 

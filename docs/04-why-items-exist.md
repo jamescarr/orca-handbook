@@ -20,15 +20,6 @@ But as soon as you have 8 to 10 bots pushing dozens of multi-day jobs forward in
 *Figure 5, translated from the original.*
 
 <details>
-<summary>Redrawn version of figure 5</summary>
-
-![What Items are really for: a cheat sheet. Four cards compare chat only with Items: the 10-second sign-off tray (Needs you), the alarm clock against sinking (Waiting), the clean medical chart (the status ledger) and the hard lock against false closes. Two panels below say when no Item is needed and when an Item is a must.](img/figure-05.svg)
-
-*Figure 5, redrawn from the original.*
-
-</details>
-
-<details>
 <summary>Text version of figure 5</summary>
 
 **What Items are really for: a cheat sheet.** If chat already gets the work done, why do you still need Items once you run many bots?
@@ -74,15 +65,6 @@ As long as that chat is still open, you never reopen its window, yet the same fu
 ![Under the hood of an Orca Item: a cheat sheet. Four cards: an Item is three tables in a local SQLite database, schedules and webhooks are tethered add-ons, a comment wakes the original chat through the internal post office, and the one who answers is the original AI. A closing line gives the hard rule.](img/figure-06.jpg)
 
 *Figure 6, translated from the original.*
-
-<details>
-<summary>Redrawn version of figure 6</summary>
-
-![Under the hood of an Orca Item: a cheat sheet. Four cards: an Item is three tables in a local SQLite database, schedules and webhooks are tethered add-ons, a comment wakes the original chat through the internal post office, and the one who answers is the original AI. A closing line gives the hard rule.](img/figure-06.svg)
-
-*Figure 6, redrawn from the original.*
-
-</details>
 
 <details>
 <summary>Text version of figure 6</summary>
@@ -178,5 +160,5 @@ The `status` column holds Orca's internal names: `planned`, `working` (In progre
 - The source calls the way back to the chat "the Chat button at the top of the card." In Orca it is the **Chat** link in the Item's details, just under its header; the English calls it the Chat link near the top of the Item.
 - Added: the done criteria are Orca's **Done means** field; the `item_events` stamp is the one thing in a row that changes later, from owed to sent; and `item_links` also ties an Item to pull requests, which the source's list leaves out.
 - "Within 1 second" (for the mail and for the Chat link) and "99% of the time" are kept as the author's figures and attributed to the author; the code sends the mail as soon as the comment is saved but sets no time, and the author's 99% is an estimate. Likewise the skills and rule checks of the answering chat are kept as the author's report.
-- Figures 5 and 6 are each shown three ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-05.jpg`, `docs/img/figure-06.jpg`); the artwork is the author's, and the words are shortened to fit and follow this chapter, including its corrections. A redrawn SVG (`docs/img/figure-05.svg`, `docs/img/figure-06.svg`) follows the originals' layout: four cards, then figure 5's two "no Item needed / an Item is a must" panels or figure 6's closing line; in it each card's title runs over two lines, and figure 6's cards split their text into two points. The collapsed text version has the full wording, as a table with the figure's title and subtitle on the line above it; figure 5's two panels are a second table there.
+- Figures 5 and 6 are each shown two ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-05.jpg`, `docs/img/figure-06.jpg`); the artwork is the author's, and the words are shortened to fit and follow this chapter, including its corrections. The collapsed text version has the full wording, as a table with the figure's title and subtitle on the line above it; figure 5's two panels are a second table there.
 - Idioms are rendered by meaning: "passing notes through glass" for a conversation in comments that doesn't get through, "the same brain" for the same agent, and "going through the security gate" in figure 6's closing line becomes "passes the security checks."

@@ -20,15 +20,6 @@ The first time you open it after installing, don't rush to study the advanced sw
 *Figure 1, translated from the original.*
 
 <details>
-<summary>Redrawn version of figure 1</summary>
-
-![Orca from zero: a 3-minute cheat sheet. Four cards: how to read the two parts of the left sidebar, Home Chat versus side chat, several chats and closing a tab, and idle chats and the crescent moon.](img/figure-01.svg)
-
-*Figure 1, redrawn from the original.*
-
-</details>
-
-<details>
 <summary>Text version of figure 1</summary>
 
 **Orca from zero: a 3-minute cheat sheet.** It is not a new large language model; it is a "multi-AI workbench" installed on your computer.
@@ -92,5 +83,5 @@ A first session in five steps, on macOS:
 - The two speeds the source gives, finding a closed chat "in a second" and waking "at once", are attributed to the author, because nothing in the code settles them (row 16).
 - The bold lead-in of point 4 and card 4 of figure 1 are reworded to match the three corrections above.
 - The source says "close the window" for ⌘W. The English says "tab", because ⌘W is Orca's "Close active tab".
-- Figure 1 is shown three ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-01.jpg`); the artwork is the author's, and the words are shortened to fit and follow this chapter, including its corrections. A redrawn SVG (`docs/img/figure-01.svg`) says the same without the original's illustrations. The collapsed text version has the full wording, as a table with its title and subtitle on the line above it.
+- Figure 1 is shown two ways. The original image has its Chinese text replaced in place by English (`docs/img/figure-01.jpg`); the artwork is the author's, and the words are shortened to fit and follow this chapter, including its corrections. The collapsed text version has the full wording, as a table with its title and subtitle on the line above it.
 - The "Try it" section is an addition; it is not in the source.

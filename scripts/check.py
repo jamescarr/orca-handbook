@@ -11,7 +11,6 @@ import os
 import re
 import subprocess
 import sys
-import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -22,9 +21,8 @@ CHINESE = re.compile("[\u3400-\u9fff\uf900-\ufaff]")
 REF = re.compile(r"`((?:src|docs/site/content|skills)/[^`:\s]+):(\d+)(?:-(\d+))?`")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FIGURES = os.path.join(ROOT, "figures")
-CAPTION = re.compile(r"\*Figure (\d+), (translated|redrawn) from the original\.\*")
-FIGURE_IMAGE = re.compile(r"!\[[^\]]+\]\(img/figure-(\d+)\.(jpg|svg)\)")
-CAPTION_IMAGE = {"translated": "jpg", "redrawn": "svg"}
+CAPTION = re.compile(r"\*Figure (\d+), translated from the original\.\*")
+FIGURE_IMAGE = re.compile(r"!\[[^\]]+\]\(img/figure-(\d+)\.jpg\)")
 NO_CLAIMS = "No claims about Orca's behavior in this section."
 VERDICTS = ("confirmed", "corrected", "not in code")
 CLAIM_HEADER = ["#", "Claim", "Verdict", "Evidence"]
@@ -158,36 +156,6 @@ def spec_problems(path):
     return problems
 
 
-def svg_problems(path):
-    """Why a figure SVG is unusable on GitHub or still carries Chinese, or an empty list."""
-    try:
-        with open(path, encoding="utf-8") as f:
-            text = f.read()
-        root = ET.fromstring(text)
-    except (OSError, UnicodeDecodeError, ET.ParseError) as err:
-        return [f"not a readable SVG ({err})"]
-    problems = []
-    if root.tag != "{http://www.w3.org/2000/svg}svg":
-        problems.append("root element is not <svg> in the SVG namespace")
-    box = re.fullmatch(r"0 0 (\d+) (\d+)", root.get("viewBox", ""))
-    if not box:
-        problems.append('viewBox must be integers "0 0 W H" separated by single spaces')
-    elif (root.get("width"), root.get("height")) != box.groups():
-        problems.append("width and height must equal the viewBox width and height")
-    for n, line in enumerate(text.split("\n"), 1):
-        if CHINESE.search(line):
-            problems.append(f"Chinese text at line {n}")
-            break
-    for el in root.iter():
-        tag = el.tag.rsplit("}", 1)[-1]
-        if tag in ("script", "foreignObject", "image"):
-            problems.append(f"<{tag}> is not allowed")
-        for key, value in el.attrib.items():
-            if key.rsplit("}", 1)[-1] == "href" and not value.startswith("#"):
-                problems.append("external href is not allowed")
-    return sorted(set(problems))
-
-
 def check_chapter(name):
     """Returns (problems, claims, refs) for docs/<name>.md."""
     path = os.path.join(DOCS, name + ".md")
@@ -256,12 +224,10 @@ def check_chapter(name):
     for i, line in enumerate(shown):
         caption = CAPTION.fullmatch(line.strip())
         if caption:
-            number, kind = int(caption.group(1)), caption.group(2)
+            number = int(caption.group(1))
             image = FIGURE_IMAGE.fullmatch(shown[i - 1].strip()) if i else None
-            if not image or int(image.group(1)) != number or image.group(2) != CAPTION_IMAGE[kind]:
-                problems.append(
-                    f"figure {number}: the {kind} caption is not directly under img/figure-{number:02d}.{CAPTION_IMAGE[kind]}"
-                )
+            if not image or int(image.group(1)) != number:
+                problems.append(f"figure {number}: the caption is not directly under img/figure-{number:02d}.jpg")
 
     for line in prose_text:
         for m in LINK.finditer(line):
@@ -271,9 +237,6 @@ def check_chapter(name):
             target_path = target.split("#", 1)[0]
             full = os.path.normpath(os.path.join(DOCS, target_path))
             if os.path.exists(full):
-                if full.endswith(".svg") and os.path.isfile(full):
-                    for why in svg_problems(full):
-                        problems.append(f"figure {target_path}: {why}")
                 figure = re.fullmatch(r"figure-(\d+)\.jpg", os.path.basename(full))
                 if figure and os.path.isfile(full):
                     spec = os.path.join(FIGURES, f"figure-{figure.group(1)}.json")
