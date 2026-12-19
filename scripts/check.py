@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -21,7 +22,9 @@ README = os.path.join(ROOT, "README.md")
 CHINESE = re.compile("[\u3400-\u9fff\uf900-\ufaff]")
 REF = re.compile(r"`((?:src|docs/site/content|skills)/[^`:\s]+):(\d+)(?:-(\d+))?`")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-README_LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+README_LINK = re.compile(r"(!?)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+README_HTML = re.compile(r"<(?:img|a|picture|source|video)\b", re.I)
+README_REFERENCE = re.compile(r"^ {0,3}\[[^\]]+\]:\s*\S")
 FIGURES = os.path.join(ROOT, "figures")
 CAPTION = re.compile(r"\*Figure (\d+), translated from the original\.\*")
 FIGURE_IMAGE = re.compile(r"!\[[^\]]+\]\(img/figure-(\d+)\.jpg\)")
@@ -311,6 +314,15 @@ def exists_exact(path):
     return True
 
 
+def readme_links(line):
+    """(is_image, alt, target) for every inline image and link on a line, images inside links included."""
+    for m in README_LINK.finditer(line):
+        is_image = m.group(1) == "!"
+        yield is_image, m.group(2), m.group(3)
+        if not is_image:
+            yield from readme_links(m.group(2))
+
+
 def check_readme():
     """Returns (problems, images, links) for README.md: every image and link must resolve."""
     with open(README, encoding="utf-8") as f:
@@ -320,8 +332,11 @@ def check_readme():
     problems = []
     images = links = 0
     for line in lines:
-        for m in README_LINK.finditer(line):
-            is_image, alt, target = m.group(1) == "!", m.group(2), m.group(3)
+        if README_HTML.search(line):
+            problems.append("HTML image or link tag: use ![alt](path) or [text](path), which this check reads")
+        if README_REFERENCE.match(line):
+            problems.append("reference-style link definition: use an inline [text](path), which this check reads")
+        for is_image, alt, target in readme_links(line):
             if is_image:
                 images += 1
                 if not alt.strip():
@@ -334,6 +349,7 @@ def check_readme():
                 if target.startswith(("http://", "https://", "mailto:")):
                     continue
             path, _, fragment = target.partition("#")
+            path = urllib.parse.unquote(path.partition("?")[0])
             if not path:
                 if fragment not in anchors:
                     problems.append(f"broken anchor #{fragment}")
