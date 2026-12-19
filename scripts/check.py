@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Checks the English chapters in docs/ and GLOSSARY.md against the rules in AGENTS.md.
+"""Checks the English chapters in docs/, GLOSSARY.md and README.md against the rules in AGENTS.md.
 
 Usage: python3 scripts/check.py [TARGET ...]
-A TARGET is a two-digit chapter number or "glossary". No target checks everything present.
+A TARGET is a two-digit chapter number, "glossary" or "readme". No target checks everything present.
 References to Orca's source are resolved in the checkout that scripts/orca-src.sh prints,
 or in $ORCA_SRC when that is set.
 """
@@ -16,10 +16,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 SOURCE = os.path.join(ROOT, "source", "zh")
 GLOSSARY = os.path.join(ROOT, "GLOSSARY.md")
+README = os.path.join(ROOT, "README.md")
 
 CHINESE = re.compile("[\u3400-\u9fff\uf900-\ufaff]")
 REF = re.compile(r"`((?:src|docs/site/content|skills)/[^`:\s]+):(\d+)(?:-(\d+))?`")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+README_LINK = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FIGURES = os.path.join(ROOT, "figures")
 CAPTION = re.compile(r"\*Figure (\d+), translated from the original\.\*")
 FIGURE_IMAGE = re.compile(r"!\[[^\]]+\]\(img/figure-(\d+)\.jpg\)")
@@ -286,6 +288,60 @@ def check_glossary():
     return problems, terms, refs
 
 
+def anchor(heading):
+    """The id GitHub gives a heading: lower case, punctuation dropped, spaces to hyphens."""
+    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
+
+
+def exists_exact(path):
+    """Whether path, relative to the repo root, exists with this exact case (GitHub's file system is case-sensitive)."""
+    parts = os.path.normpath(path).split(os.sep)
+    if parts[0] == "..":
+        return False
+    here = ROOT
+    for part in parts:
+        if part == ".":
+            continue
+        try:
+            if part not in os.listdir(here):
+                return False
+        except OSError:
+            return False
+        here = os.path.join(here, part)
+    return True
+
+
+def check_readme():
+    """Returns (problems, images, links) for README.md: every image and link must resolve."""
+    with open(README, encoding="utf-8") as f:
+        text = f.read()
+    lines = [line for _, line in prose_lines(text)]
+    anchors = {anchor(m.group(1)) for line in lines if (m := re.match(r"#{1,6}\s+(.*)", line))}
+    problems = []
+    images = links = 0
+    for line in lines:
+        for m in README_LINK.finditer(line):
+            is_image, alt, target = m.group(1) == "!", m.group(2), m.group(3)
+            if is_image:
+                images += 1
+                if not alt.strip():
+                    problems.append(f"image with no alt text: {target}")
+                if target.startswith(("http://", "https://")):
+                    problems.append(f"image is not a file in this repo: {target}")
+                    continue
+            else:
+                links += 1
+                if target.startswith(("http://", "https://", "mailto:")):
+                    continue
+            path, _, fragment = target.partition("#")
+            if not path:
+                if fragment not in anchors:
+                    problems.append(f"broken anchor #{fragment}")
+            elif not exists_exact(path):
+                problems.append(f"broken {'image' if is_image else 'link'} {target}")
+    return list(dict.fromkeys(problems)), images, links
+
+
 def chapter_name(number):
     if os.path.isdir(SOURCE):
         for entry in sorted(os.listdir(SOURCE)):
@@ -301,6 +357,8 @@ def main(argv):
         for target in argv:
             if target == "glossary":
                 jobs.append(("GLOSSARY.md", "glossary", None))
+            elif target == "readme":
+                jobs.append(("README.md", "readme", None))
             elif re.fullmatch(r"\d\d", target):
                 name = chapter_name(target)
                 if name is None:
@@ -308,7 +366,7 @@ def main(argv):
                 else:
                     jobs.append((f"docs/{name}.md", "chapter", name))
             else:
-                failures.append((target, ['not a two-digit chapter number or "glossary"']))
+                failures.append((target, ['not a two-digit chapter number, "glossary" or "readme"']))
     else:
         if os.path.isdir(DOCS):
             for entry in sorted(os.listdir(DOCS)):
@@ -316,24 +374,29 @@ def main(argv):
                     jobs.append((f"docs/{entry}", "chapter", entry[:-3]))
         if os.path.isfile(GLOSSARY):
             jobs.append(("GLOSSARY.md", "glossary", None))
+        if os.path.isfile(README):
+            jobs.append(("README.md", "readme", None))
 
     ok = 0
     for label, kind, name in jobs:
-        path = GLOSSARY if kind == "glossary" else os.path.join(DOCS, name + ".md")
+        path = {"glossary": GLOSSARY, "readme": README}.get(kind) or os.path.join(DOCS, name + ".md")
         if not os.path.isfile(path):
             failures.append((label, ["missing"]))
             continue
-        if kind == "glossary":
+        if kind == "readme":
+            problems, images, links = check_readme()
+            summary = f"{images} images, {links} links resolve"
+        elif kind == "glossary":
             problems, count, refs = check_glossary()
-            noun = "terms"
+            summary = f"{count} terms, {refs} refs resolve"
         else:
             problems, count, refs = check_chapter(name)
-            noun = "claims"
+            summary = f"{count} claims, {refs} refs resolve"
         if problems:
             failures.append((label, problems))
         else:
             ok += 1
-            print(f"ok {label}: {count} {noun}, {refs} refs resolve")
+            print(f"ok {label}: {summary}")
 
     for label, reasons in failures:
         for reason in reasons:
